@@ -1,4 +1,13 @@
-To render your navigation as Html list you don't have to specify a renderer since it is the default case.
+When using this renderer your navigation will be displayed as Html list, e.g.
+
+<pre><code><ul>
+  <li id="books"><a href="/books">Books</a></li>
+  <li id="music" class="selected"><a href="/musics" class="selected">Music</a></li>
+  <li id="dvds"><a href="/dvds">Dvds</a></li>
+</ul>
+</code></pre>
+
+An Html list is very easy to style with css (see [[Styling]] and will be the right renderer for you in almost all cases. To render your navigation as Html list you don't have to specify a renderer since it is the default case.
 
 You can pass the following options to **render_navigation** when using the Html list renderer:
 * **:level** - this option determines which parts of your navigation are rendered with this render_navigation call. Use :level => :all to render all your levels at once. Use :level => 1 to render just the first level of your navigation. Use :level => 1..2 to render the first two levels of your navigation. **Defaults to :all**. See the code examples below for details.
