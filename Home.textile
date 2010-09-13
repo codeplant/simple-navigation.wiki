@@ -15,9 +15,17 @@ h2. Styling
 h3. Examples
 
 h2. Upcoming Features
+
 * Conditional navigation items (only show an item whe a condition is fulfilled)
 * Multiple navigations for a rails app (i.e. navigation contexts)
 * In the controller: navigation :my_nav, :except => '', :only => ''
 * Generate sass or css files with sample styles upon request
 
 h2. Where to get Help or give Feedback
+
+Please use the following google group to give feedback or get help:
+
+<a href="http://groups.google.com/group/simple-navigation">Simple Navigation Users Group</a>
+<form action="http://groups.google.com/group/simple-navigation/boxsubscribe">
+  Email: <input type=text name=email><input type=submit name="sub" value="Subscribe to the users group">
+</form><br/>
