@@ -10,7 +10,7 @@ If you don't specify a renderer explicitly the plugin uses the list renderer by 
 Read on to render the navigation as 
 
 * "Html list":http://wiki.github.com/andi/simple-navigation/rendererlist (default)
-* breadcrumbs (TODO)
+* "breadcrumbs":http://wiki.github.com/andi/simple-navigation/rendererbreadcrumbs
 * link list (TODO)
 
 <script src="http://static.getclicky.com/js" type="text/javascript"></script>
