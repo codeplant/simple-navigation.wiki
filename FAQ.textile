@@ -6,6 +6,8 @@ h3. Two items are selected at the same time. What am I doing wrong?
 
 h3. The method 'render_navigation' is undefined when rendering the view. How can I fix this?
 
+<hr/>
+
 h3. Only a part of my configured navigation gets rendered, the rest is just missing. What could be the problem?
 
 Some of the earlier 2.x.x versions ignore errors that occur in the navigation config file. In case of an error the evaluation of the file just stops silently. This has been fixed in version x.x.x, so errors are propagated correctly. Please upgrade to the newest version to fix the problem.
@@ -22,7 +24,6 @@ h3. Can I add a 'class' or 'id' attribute to the generated ul-elements?
 
 You can set the class or id of the ul-element in the config file (for any level you like):
 
-
 <pre><code>SimpleNavigation::Configuration.run do |navigation|
   navigation.items do |primary|
     primary.dom_id = 'my_id'
@@ -36,16 +37,27 @@ You can set the class or id of the ul-element in the config file (for any level 
 end
 </code></pre>
 
+<hr/>
 
 h3. Can I add a 'class' or 'id' attribute to the generated li-elements?
 
+<hr/>
+
 h3. Can I add a custom attribute to the generated li-elements?
+
+<hr/>
 
 h3. Can I add a 'class' or 'id' attribute to the generated a-elements (the links itself)?
 
+<hr/>
+
 h3. Is it possible to place the navigation-config file in a location other than config/ ?
 
+<hr/>
+
 h3. Can I have more than one navigation-config file for a single rails app?
+
+<hr/>
 
 h3. Having more than one navigation in your application
 
