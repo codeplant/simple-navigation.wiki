@@ -136,7 +136,7 @@ end
 
 <hr/>
 
-h4(#q12). The :if parameter doesn't stop my link helpers from firing. The item doesn't display, but still raises an exception. How can I fix this?
+h3(#q12). The :if parameter doesn't stop my link helpers from firing. The item doesn't display, but still raises an exception. How can I fix this?
 
 That's right. The specified item (incl. its url) still gets evaluated even if the :if param is false. If you have code in your item definitition that should only get evaluated if on certain circumstances, please wrap your item in conditional logic instead to prevent link helpers from evaluating, e.g.
 
