@@ -1,2 +1,5 @@
 To see a demo of the simple-navigation gem (including some styling examples), please visit 
 "http://simple-navigation-demo.andischacke.com":http://simple-navigation-demo.andischacke.com
+
+<script src="http://static.getclicky.com/js" type="text/javascript"></script>
+<script type="text/javascript">clicky.init(140146);</script>
