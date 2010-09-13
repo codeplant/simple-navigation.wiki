@@ -1,14 +1,294 @@
 Welcome to the simple-navigation wiki! To see the gem/plugin in action please visit the "online demo page":http://simple-navigation-demo.andischacke.com 
 
-h2. Version 2 is coming (around mid of october)
+h2. Version 2 is here!
 
-The release of version 2 is only a few days ahead. The code is ready to be packaged into simple-navigation-2.0.0 and has some cool new features, including
+There was a lot of feedback from the community in the past couple of months so it's definitely time for Release 2. The main new features are
 
 * create as many navigation levels you like (so far it was limited to primary and subnavigation)
 * the active navigation item gets highlighted automatically (no more explicit configuration of the active item in the controllers needed)
-* improved and refactored codebase based on the feedback of the community
 
-As soon as the documentation is up to date, the new version will be released (check out the master branch if you're curious). Until then, please hang on to the documentation for [[Version 1.x.x]].
+On top of that the code of the gem has been improved and refactored based on your feedback.
+
+h4. If you upgrade from version 1.x.x
+
+The api of version 2.x.x is fully backwards compatible. However, some methods have been deprecated or are intended to be used in a different way. Please read this updated documentation to change your code to be fully prepared for version 3 (which will not be backwards compatible anymore).
+
+If you would like version 2.x.x to behave exactly as version 1.x.x, you have to turn off the auto highlight feature (see below). If you stuck to the old version, please read  [[Version 1.x.x]].
+
+h2. Installation
+
+simple-navigation can be installed either as GemPlugin or as plugin.
+
+h3. Install as GemPlugin (preferred)
+
+To install it as a GemPlugin (Rails >= 2.1 required) add the following line to your config/environment.rb:
+
+<pre><code>config.gem "simple-navigation", :lib => "simple_navigation"</code></pre>
+
+Then enter
+
+<pre><code>$ rake gems:install</code></pre> 
+
+If you have problems installing it this way or you depend on Rails < 2.1, you can install the gem manually
+
+<pre><code>$ sudo gem install simple-navigation</code></pre> 
+
+and then require it in your code:
+
+<pre><code>require 'simple_navigation'</code></pre> 
+
+If you cannot install the gem, you still can install it as plugin.
+
+h3. Install as plugin
+
+Go to your rails-directory and enter:
+
+<pre><code>$ script/plugin install git://github.com/andi/simple-navigation.git</code></pre>
+
+h2. Configuring your Navigation
+
+By default your navigation is configured in the file config/navigation.rb. To generate a template-file with comments in it (to have an easier start), call the following generator:
+
+<pre><code>$ script/generate navigation_config</code></pre>
+
+In the config/navigation.rb file you define your navigation items as illustrated in the following example:
+
+<pre><code>SimpleNavigation::Configuration.run do |navigation|  
+  navigation.items do |primary|
+    primary.item :books, 'Books', books_path
+    primary.item :music, 'Music', musics_path
+    primary.item :dvds, 'Dvds', dvds_path
+  end
+end
+</code></pre>
+
+This creates a primary navigation with three items (for an online store which sells books, music and dvds). For each item, you define 
+* a __key__ (used for identifying the active navigation item in the controllers)
+* a __name__ (string or a call to your I18n framework)
+* the __url__ that the item points to (you can use url_for, restful routes helper, named route helpers or any url as string)
+* optionally you can add __html-options__ that are passed on to the rendered navigation items (e.g. class, id etc.)
+
+If you want to define a sub navigation for a primary item you can specify a block for that item, e.g.
+
+<pre><code>primary.item :books, 'Books', books_path do |books|
+  books.item :fiction, 'Fiction', fiction_books_path
+  books.item :history, 'History', history_books_path
+  books.item :sports, 'Sports', sports_books_path
+end
+</code></pre>
+
+which defines three sub navigation items for 'Books'.
+
+You can nest as many sub navigations as you like, i.e. if you would like to add a sub navigation for 'History', simply add another block to that item:
+
+<pre><code>...
+books.item :history, 'History', history_books_path do |history|
+  history.item :ancient, 'Ancient', ancient_books_path
+  history.item :modern, 'Modern', modern_books_path
+end
+...
+</code></pre>
+
+h4. Availability of Helpers inside the Config File
+
+The config file is evaluated in the context of the view that renders the navigation. This means you can access all the view-helpers inside the config-file.
+
+h4. Conditional Navigation Items
+
+If you want a navigation item to appear only if certain conditions apply (e.g. only showing an item linking to the admin-zone if the user is admin), you can use :if or :unless options specifying a proc (or lambda) that contains your condition:
+
+<pre><code>primary.item :admin, 'Admin', admin_path, :if => Proc.new { current_user.admin? }
+</code></pre>
+
+or if you want to show an item only if a user is logged in:
+
+<pre><code>primary.item :account, 'Account', account_path(@user), :unless => Proc.new { logged_in? }
+</code></pre>
+
+The procs you specify are - as stated above - evaluated in the context of the views, thus you can use all the methods and vars in your proc that are available in the views.
+
+h4. Restful delete links
+
+If you need a navigation item that performs a destroy action (restfully spoken), you can specify :method => :delete as an option for your navigation item:
+
+<pre><code>primary.item :logout, 'logout', session_path, :method => :delete, :if => Proc.new { logged_in? }
+</code></pre>
+
+For further information on the config/navigation.rb file (more options etc...) check the comments in the generated file itself.
+
+h2. Highlighting the active Navigation Item
+
+Once you have defined your navigation you may ask yourself how to mark a specific navigation item as selected (ie. highlighted). There are basically three circumstances which can mark a navigation item as selected:
+
+* *Automatic highlighting* - Since version 2 there is a feature called 'auto highlighting' which is turned on by default. With auto highlighting turned on the url that has been defined for the navigation item (in the config file) is matched against the current request's url. If there is a match, the item is marked as selected.
+* *Explicit highlighting in the controllers* - In the controllers you can explicitly configure which items are highlighted.
+* *Sub navigation is selected* - If you have more than one level of navigation and a sub navigation of an item is selected, that item (i.e. the parent) also gets marked as selected.
+
+
+h3. Automatic Highlighting
+
+As described above with automatic highlighting enabled a navigation item is marked as selected if its url matches the current request's url. This probably works for about 80% of the use cases. That's why it's turned on by default. However, depending on your application and navigation setup you might encounter two categories of problems:
+
+h4. An item that you think should be auto highlighted is not
+
+This situation might occur for
+
+* urls with dynamic params, e.g. if you are displaying a paged list with the current offset as param and the highlighted navigation item should be the same for the whole paging process
+* incomplete navigations, e.g. you have defined a top level navigation (e.g. Account) that actually has sub pages (e.g. User Data, Settings) but you don't have a sub navigation that stands for these sub pages. In that case you probably want the top level navigation to be highlighted for all the sub pages, thus auto highlighting cannot help here.
+
+The solution for those kinds of problems is to explicitly define the active navigation items in the corresponding controllers (see below).
+
+h4. An item should not be auto highlighted but nonetheless is
+
+This situation should rarely occur. If it does you can always disable the automatic highlighting feature either globally or for a specific navigation level.
+
+To disable it globally for the whole plugin, set
+
+<pre><code>SimpleNavigation::Configuration.run do |navigation|  
+  navigation.auto_highlight = false
+  navigation.items do |primary|
+  ...
+  end
+end
+</code></pre>
+
+To turn it off for specific level (e.g. the primary navigation), set
+
+<pre><code>SimpleNavigation::Configuration.run do |navigation|  
+  navigation.items do |primary|
+    primary.auto_highlight = false
+    ...
+  end
+end
+</code></pre>
+
+There might be other cases where auto highlighting doesn't work. Please drop me a line if you experience such problems.
+
+h3. Explicit Highlighting in the Controllers
+
+There are two methods available in the controllers to explicitly set the active navigation. 
+
+First, there's the class method **navigation** that sets the active navigation for all actions of a controller. For example, if you have a BooksController and you want the 'Books' primary navigation item to be explicitly active for all action of that controller, just call
+
+<pre><code>class BooksController < ApplicationController
+  navigation :books
+  #your actions here
+end
+</code></pre>
+
+Or if you have a sub navigation and a controller which handles the subcategory of books, then you specify:
+
+<pre><code>class BooksFictionController < ApplicationController
+  navigation :fiction
+  #your actions here
+end
+</code></pre>
+
+which activates the 'Book' primary navigation (since it's the parent of 'Fiction') and displays its sub navigation ('Fiction', 'History', 'Sports') with the 'Fiction' item as being active.
+
+Please note here that :fiction is a sub navigation item of :books. If you set the navigation to :fiction, :books is automatically highlighted, too.
+
+The second way to specify the active navigation is to call **current_navigation** inside your actions, e.g.
+
+<pre><code>class BooksController < ApplicationController
+  navigation :books
+
+  #not really restful
+  def show_recommended_dvds
+    #...
+    current_navigation :dvds
+  end
+
+end
+</code></pre>
+
+Calling **current_navigation** in an action overrides the active navigation you have set with the class method **navigation**.
+
+h2. In the View
+
+The main method to render your navigation in the view is **render_navigation**. There are several ways to call render_navigation
+
+h3. Nested Navigation (like a Tree)
+
+Call
+
+<pre><code>render_navigation
+</code></pre>
+
+without any parameter to render all defined levels of navigation nested into each other (like a tree). By default, only the sub navigations of active parent items are rendered (see the section about how to set the active item above). If you want to render all the sub navigations at once (i.e. a fully expanded navigation tree - useful for javascript menus) please have a look at the **render_all_levels** option documented in the sample configuration file.
+
+h3. Separately render a specific Level
+
+If you have to render your sub navigation independently from the navigation containing it (e.g. you render your primary navigation horizontally on the top of the page and the sub navigation vertically on the left of the page), then you specify the level when calling **render_navigation**
+
+<pre><code>render_navigation(:level => 1)
+</code></pre>
+
+This renders your primary navigation ('Books', 'Music', 'Dvds'). To render the sub navigation, call
+
+<pre><code>render_navigation(:level => 2)
+</code></pre>
+
+This renders the current sub navigation (i.e. 'Fiction', 'History', 'Sports' if the 'Books' primary navigation item is active).
+
+If you have more levels of navigation, render them accordingly.
+
+h3. Styling
+
+All the render_... methods generate their output using a renderer which can be configured in the config/navigation.rb file. The default renderer (when no specific renderer is defined) renders an Html unordered list. For example, render_primary_navigation for our example would output (with the 'Music' item being active):
+
+<pre><code><ul>
+  <li id="books"><a href="/books">Books</a></li>
+  <li id="music" class="selected"><a href="/musics" class="selected">Music</a></li>
+  <li id="dvds"><a href="/dvds">Dvds</a></li>
+</ul>
+</code></pre>
+
+As you can see the active navigation item has the class 'selected' applied on the li as well as the contained link element. The class applied to the active navigation item is configurable in the config/navigation.rb file. 
+
+Additionally each li element gets an id which matches the key for that navigation item. This is useful if you have to specifically refer to your navigation items in your css files, e.g. for creating icon-based navigation items where each item gets its own background image.
+
+It is usually a good idea to render a navigation as unordered list since you can style an Html list to basically look like anything you like using css. 
+
+h3. Styling Examples
+
+If you would like to see some examples (with downloadable css and sass files) go to the "online demo page":http://simple-navigation-demo.andischacke.com 
+
+h2. Having more than one navigation in your application
+
+If you have more than one primary navigation in your application (i.e. multiple navigation contexts), you can provide a configuration-file for each of the contexts and specify the context for which you would like to render the navigation in your view. Let's say you have a main navigation in your app and in addition to that you have another navigation in the admin-section of your site (which possibly uses another layout). You configure your main navigation in the file **config/main_navigation.rb** and you have another configuration file for the admin navigation in **config/admin_navigation.rb**. To render the main navigation in the view you call:
+
+<pre><code>render_navigation(:context => :main)</code></pre>
+
+To render the admin-navigation simply call:
+
+<pre><code>render_navigation(:context => :admin)</code></pre>
+
+If you do not specify a context, the plugin loads and evaluates the default config file (config/navigation.rb).
+
+h2. Ruby 1.9 Compliance
+
+The simple-navigation gem is ruby 1.9 compliant.
+
+h2. Upcoming Features
+
+* **Generate predefined stylesheets** (based on templates) when requested (e.g. rake task) for those who do not want to style their navigation on their own.
+* **Add more renderers**
+* **except and only options for 'navigation' (controllers)**
+
+h2. Credits
+
+I would like to thank the whole community for the feedback and inspiration. Special thanks goes to "Jack Dempsey":http://jackndempsey.blogspot.com/, "Richard Hulse":http://richardhulse.blogspot.com/, "Gernot Kogler":http://www.kogler-informatik.ch/ and "Florian Hanke":http://github.com/floere/ for providing patches, enhancements, ideas and support.
+
+h2. Where to get Help or give Feedback
+
+Please use the following google group to give feedback or get help (I'm also happy if you send me hints for typos on this page):
+
+<a href="http://groups.google.com/group/simple-navigation">Simple Navigation Users Group</a>
+
+<form action="http://groups.google.com/group/simple-navigation/boxsubscribe">
+  Email: <input type='text' name='email' />&nbsp;<input type='submit' name="sub" value="Subscribe to the users group"/>
+</form><br/>
 
 <script src="http://static.getclicky.com/js" type="text/javascript"></script>
 <script type="text/javascript">clicky.init(140146);</script>
