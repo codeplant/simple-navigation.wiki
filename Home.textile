@@ -2,6 +2,10 @@ Welcome to the simple_navigation wiki!
 
 h2. Installation
 
+TODO: intro in installation section
+
+TODO: not musics example, but books..., mention example context (Online bookstore...)
+
 <pre><code>$ script/plugin install git://github.com/andi/simple-navigation.git</code></pre>
 
 h2. Configuring your Navigation
@@ -35,6 +39,44 @@ which defines two sub navigation items for 'Music'.
 For further information on the config/navigation.rb file (more options etc...) check the comments in the generated file itsself.
 
 h2. In the Controllers
+
+TODO:
+
+controllers:
+
+In the controllers you define which of the navigation items is active for which action... if your controllers are well structured (from a 'separation of concerns' point of view) then you probably just want the same navigation item to be active for all actions of a controller. So to have the 'Books' item being displayed as active you specify:
+
+<pre><code>class BooksController < ApplicationController
+  navigation :books
+  #your actions here
+end
+</code></pre>
+
+Or if you have a sub navigation and a controller which handles the subcategory of books, then you specify:
+
+<pre><code>class BooksDramaController < ApplicationController
+  navigation :books, :fiction
+  #your actions here
+end
+</code></pre>
+
+which activates the 'Book' primary navigation and displays its sub navigation ('Fiction', 'History', 'Sports') with the 'Fiction' item as being active.
+
+If you want to override the active navigation you set on the top of the controller class in one of your actions, just use
+
+<pre><code>class BooksController < ApplicationController
+  navigation :books
+
+  #not really restful
+  def show_recommended_dvds
+    #...
+    current_navigation :dvds
+  end
+
+end
+</code></pre>
+Of course you can optionally specify the active sub navigation with **current_navigation**.
+
 
 h2. In the View
 
