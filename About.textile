@@ -7,6 +7,6 @@ Some of the key features include:
 * render all your navigation levels as a nested tree or render each level separately. 
 * automatic highlighting of the active navigation item
 
-.h3 How does it work?
+h3. How does it work?
 
 simple-navigation basically works like this: You define your navigation with all its levels in the config-file (config/navigation.rb by default). In the view you render your configured navigation using the helper-method **render_navigation**. By default the navigation is rendered as an Html list. You can style the list according to your needs using CSS (or Sass, of course).
