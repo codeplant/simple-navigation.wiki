@@ -4,6 +4,5 @@ The easiest way to get help or give feedback is to post to the simple-navigation
 
 <form action="http://groups.google.com/group/simple-navigation/boxsubscribe">
   Email: <input type='text' name='email' />&nbsp;<input type='submit' name="sub" value="Subscribe to the users group"/>
-</form><br/>
-
+</form>
 or you can "open an issue":http://github.com/andi/simple-navigation/issues here at github.
