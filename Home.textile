@@ -124,7 +124,7 @@ To generate the navigation in your view you have the following options:
 
 * Call **render_primary_navigation** to render the primary navigation ('Books', 'Music', 'Dvds')
 * Call **render_sub_navigation** to render the current sub navigation (i.e. 'Fiction', 'History', 'Sports' if the 'Books' primary navigation item is active)
-* Call **render_navigation** to render the primary navigation with the current sub navigation nested inside the active primary navigation item. 
+* Call **render_navigation** to render the primary navigation with the current sub navigation nested inside the active primary navigation item. If you want to render all the sub navigations at once (i.e. a fully expanded navigation tree - useful for javascript menus) please have a look at the **render_all_levels** option documented in the sample configuration file.
 
 h3. Styling
 
@@ -146,6 +146,18 @@ It is usually a good idea to render a navigation as unordered list since you can
 h3. Styling Examples
 
 If you would like to see some examples (with downloadable css and sass files) go to the "online demo page":http://simple-navigation-demo.andischacke.com 
+
+h2. Having more than one navigation in your application
+
+If you have more than one primary navigation in your application (i.e. multiple navigation contexts), you can provide a configuration-file for each of the contexts and specify the context for which you would render the navigation in your view. Let's say you have a main navigation in your app and in addition to that you have another navigation in the admin-section of your site (which possibly uses another layout). You configure your main navigation in the file **config/main_navigation.rb** and you have another configuration file for the admin navigation in **config/admin_navigation.rb**. To render the main navigation in the view you call
+
+<pre><code>render_navigation(:context => :main)</code></pre>
+
+To render the admin-navigation simply call
+
+<pre><code>render_navigation(:context => :admin)</code></pre>
+
+If you do not specify a context, the plugin loads and evaluates the default config file (config/navigation.rb).
 
 h2. Upcoming Features
 
