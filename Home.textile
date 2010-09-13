@@ -1,6 +1,6 @@
 Welcome to the simple_navigation wiki!
 
-TODO: what is it, what is it not... HALLO
+TODO: what is it, what is it not...
 
 h2. Installation
 
@@ -93,7 +93,7 @@ All the render_... methods generate their output using a renderer which can be c
 </ul>
 </code></pre>
 
-As you can see the active navigation item has the class 'selected' applied on the li- as well as the contained link element. The class applied to the active navigation item is configurable in the config/navigation.rb file. 
+As you can see the active navigation item has the class 'selected' applied on the li as well as the contained link element. The class applied to the active navigation item is configurable in the config/navigation.rb file. 
 
 It is usually a good idea to render a navigation as unordered list since you can style an Html list to basically look like anything you like using css. 
 
