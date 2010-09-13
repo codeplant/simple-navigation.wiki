@@ -3,6 +3,7 @@ To render your navigation as Html list you don't have to specify a renderer sinc
 You can pass the following options to **render_navigation** when using the Html list renderer:
 * **:level** - this option determines which parts of your navigation are rendered with this render_navigation call. Use :level => :all to render all your levels at once. Use :level => 1 to render just the first level of your navigation. Use :level => 1..2 to render the first two levels of your navigation. **Defaults to :all**. See the code examples below for details.
 * **:expand_all** - Set :expand_all => true to render your navigation as a fully expanded tree. This is useful for javascript style menus like Superfish. **Defaults to false**.
+* **:skip_if_empty** - Set this option to true if you are rendering a specific level and you don't want the renderer to output an empty ul tag if there are no navigation items for that level.
 
 The following examples show how to use **render_navigation** to render your navigation as Html list.
 
