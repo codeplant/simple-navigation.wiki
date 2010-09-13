@@ -1,20 +1,3 @@
-h3. Two items are selected at the same time. What am I doing wrong?
-
-This could have several reasons:
-
-* If you are using explicit highlighting in the controller, please make sure call @current_navigation@ BEFORE any render call:
-
-<pre><code>class YourController < ApplicationController
-
-def your_action
-  ...
-  current_navigation :home
-  render :template => 'home'
-end
-</code></pre>
-
-<hr/>
-
 h3. The method 'render_navigation' is undefined when rendering the view. How can I fix this?
 
 If you get an error like @undefined local variable or method `render_navigation' for #<ActionView::Base:0x506d080>@ when rendering the view, please make sure that you have added the simple-navigation gem as a gem-dependency in your environment.rb file.
@@ -23,7 +6,7 @@ If you get an error like @undefined local variable or method `render_navigation'
 
 h3. Only a part of my configured navigation gets rendered, the rest is just missing. What could be the problem?
 
-Some of the earlier 2.x.x versions ignore errors that occur in the navigation config file. In case of an error the evaluation of the file just stops silently. This has been fixed in version x.x.x, so errors are propagated correctly. Please upgrade to the newest version to fix the problem.
+Some of the earlier 2.x.x versions ignore errors that occur in the navigation config file. In case of an error the evaluation of the file just stops silently. This has been fixed in version 2.2.3, so errors are propagated correctly again. Please upgrade to the newest version to fix the problem.
 
 <hr/>
 
@@ -93,6 +76,25 @@ Yes. For example, if you would like to have your navigation config file in confi
 where you put the line:
 
 @SimpleNavigation.config_file_path = File.join(RAILS_ROOT, 'config', 'navigations')@
+
+<hr/>
+
+h3. Two items are selected at the same time. What am I doing wrong?
+
+This could have several reasons:
+
+If you are using explicit highlighting in the controller, please make sure call @current_navigation@ BEFORE any render call:
+
+<pre><code>class YourController < ApplicationController
+
+def your_action
+  ...
+  current_navigation :home
+  render :template => 'home'
+end
+</code></pre>
+
+If you're relying on automatic highlighting based on the navigation item's URLs, could it be that two items share the same URL?
 
 <hr/>
 
