@@ -75,6 +75,14 @@ There's no way to do this. But usually you should find a solution without class 
 
 h3. Is it possible to place the navigation-config file in a location other than config/ ?
 
+Yes. For example, if you would like to have your navigation config file in config/navigations/navigation.rb you can do this by adding an initializer to your app, let's say:
+
+@config/initializers/simple_navigation.rb@
+
+where you put the line:
+
+@SimpleNavigation.config_file_path = File.join(RAILS_ROOT, 'config', 'navigations')@
+
 <hr/>
 
 h3. Can I have more than one navigation-config file for a single rails app?
