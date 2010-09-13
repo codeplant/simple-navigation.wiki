@@ -1,3 +1,5 @@
+simple-navigation is a ruby library for creating navigations (with multiple levels) for your Ruby on Rails application.
+
 Some of the key features include:
 
 * define your navigation in a config file, not inside the views
