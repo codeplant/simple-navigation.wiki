@@ -2,8 +2,9 @@ This is a list of public websites that are using simple-navigation. Please edit 
 
 * "http://www.twixtel.ch":http://www.twixtel.ch
 * "http://www.falterin.ch":http://www.falterin.ch
-
-
+* "http://hopkinsbio.org/":http://hopkinsbio.org
+* "http://euraeka.com/":http://euraeka.com
+* "http://modwedding.com/":http://modwedding.com
 
 
 
