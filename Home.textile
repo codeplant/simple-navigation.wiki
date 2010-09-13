@@ -125,10 +125,9 @@ h2. Upcoming Features
 
 * **More than one navigation per rails app**. Introduce navigation contexts in order to be able have more than one navigation (e.g. one for your main navigation in your normal app and one for your admin-section (which uses a different navigation)). 
 * **Conditional navigation items**. Specify if- or unless-conditions for your navigation items, the items only will be rendered if the condition is true.
-* **Autogenerate id-attributes for the rendered ul- and li-tags**
 * **Generate predefined stylesheets** (based on templates) when requested (e.g. rake task) for those who do not want to style their navigation on their own.
 * **Add more renderers**
-* ** :except and :only options for 'navigation' (controllers)**
+* **:except and :only options for 'navigation' (controllers)**
 
 h2. Where to get Help or give Feedback
 
