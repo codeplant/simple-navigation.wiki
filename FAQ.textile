@@ -1,0 +1,13 @@
+work in progress...
+
+h2. Having more than one navigation in your application
+
+If you have more than one primary navigation in your application (i.e. multiple navigation contexts), you can provide a configuration-file for each of the contexts and specify the context for which you would like to render the navigation in your view. Let's say you have a main navigation in your app and in addition to that you have another navigation in the admin-section of your site (which possibly uses another layout). You configure your main navigation in the file **config/main_navigation.rb** and you have another configuration file for the admin navigation in **config/admin_navigation.rb**. To render the main navigation in the view you call:
+
+<pre><code>render_navigation(:context => :main)</code></pre>
+
+To render the admin-navigation simply call:
+
+<pre><code>render_navigation(:context => :admin)</code></pre>
+
+If you do not specify a context, the plugin loads and evaluates the default config file (config/navigation.rb).
