@@ -43,6 +43,15 @@ end
 
 h3. Can I add a 'class' or 'id' attribute to the generated li-elements?
 
+Yes. just add an :id or :class option to the item definition:
+
+<pre><code>SimpleNavigation::Configuration.run do |navigation|
+  navigation.items do |primary|
+    primary.item :my_primary_item, 'Home', home_path, :class => 'my_class', :id => 'my_id'
+  end
+end
+</code></pre>
+
 <hr/>
 
 h3. Can I add a custom attribute to the generated li-elements?
