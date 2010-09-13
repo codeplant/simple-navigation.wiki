@@ -1,6 +1,6 @@
 !>http://simple-navigation-demo.andischacke.com/images/rails3_badge.png!
 
-Welcome to the simple-navigation wiki! To see the gem/plugin in action please visit the "online demo page":http://simple-navigation-demo.andischacke.com.
+Welcome to the simple-navigation wiki! To see the gem/plugin in action please visit the "online demo":http://simple-navigation-demo.andischacke.com.
 
 h2. Table of contents
 
