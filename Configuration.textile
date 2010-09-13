@@ -17,7 +17,14 @@ This creates a primary navigation with three items (for an online store which se
 * a __key__ (used for identifying the active navigation item in the controllers)
 * a __name__ (string or a call to your I18n framework)
 * the __url__ that the item points to (you can use url_for, restful routes helper, named route helpers or any url as string)
-* optionally you can add __html-options__ that are passed on to the rendered navigation items (e.g. class, id etc.)
+* __options__ - can be used to specify attributes that will be included in the rendered navigation item (e.g. id, class etc.). 
+
+In addition to these html attributes, you can set the following special options:
+
+  * :if - Specifies a proc to call to determine if the item should be rendered (e.g. :if => Proc.new { current_user.admin? }). The proc should evaluate to a true or false value and is evaluated in the context of the view. See 'Conditional Navigation Items' below for examples.
+  * :unless - you get the point...
+  * :method - Specifies the http-method for the generated link - default is :get.
+  * :highlights_on - if autohighlighting is turned off and/or you want to explicitly specify when the item should be highlighted, you can set a regexp which is matched against the current URI. See 'Highlighting the active Navigation Item' below for details.
 
 If you want to define a sub navigation for a primary item you can specify a block for that item, e.g.
 
@@ -72,7 +79,7 @@ h2. Highlighting the active Navigation Item
 Once you have defined your navigation you may ask yourself how to mark a specific navigation item as selected (ie. highlighted). There are basically three circumstances which can mark a navigation item as selected:
 
 * *Automatic highlighting* - Since version 2 there is a feature called 'auto highlighting' which is turned on by default. With auto highlighting turned on the url that has been defined for the navigation item (in the config file) is matched against the current request's url. If there is a match, the item is marked as selected.
-* *Explicit highlighting in the controllers* - In the controllers you can explicitly configure which items are highlighted.
+* *Explicit highlighting of an item using regular expressions* - In the config file you can add a regexp to an item that is matched against the current_url to see if the item should be highlighted.
 * *Sub navigation is selected* - If you have more than one level of navigation and a sub navigation of an item is selected, that item (i.e. the parent) also gets marked as selected.
 
 
@@ -87,7 +94,7 @@ This situation might occur for
 * urls with dynamic params, e.g. if you are displaying a paged list with the current offset as param and the highlighted navigation item should be the same for the whole paging process
 * incomplete navigations, e.g. you have defined a top level navigation (e.g. Account) that actually has sub pages (e.g. User Data, Settings) but you don't have a sub navigation that stands for these sub pages. In that case you probably want the top level navigation to be highlighted for all the sub pages, thus auto highlighting cannot help here.
 
-The solution for those kinds of problems is to explicitly define the active navigation items in the corresponding controllers (see below).
+The solution for those kinds of problems is to explicitly highlight an item using the :highlights_on option for an item in the config file (see below).
 
 h4. An item should not be auto highlighted but nonetheless is
 
@@ -115,48 +122,20 @@ end
 
 There might be other cases where auto highlighting doesn't work. Please drop me a line if you experience such problems.
 
-h3. Explicit Highlighting in the Controllers
+h3. Explicitly Highlighting an Item using Regular Expressions (as of version 2.7.0)
 
-There are two methods available in the controllers to explicitly set the active navigation. 
+If you're having troubles with auto highlighting or you just want to have a more granular control of when to highlight an item you can define a regular expression for an item using the __:highlights_on__ option:
 
-First, there's the class method @navigation@ that sets the active navigation for all actions of a controller. For example, if you have a BooksController and you want the 'Books' primary navigation item to be explicitly active for all action of that controller, just call
-
-<pre><code>class BooksController < ApplicationController
-  navigation :books
-  #your actions here
+<pre><code>primary.item :books, 'Books', books_path, :hightlights_on => /\/books/ do |books|
+...
 end
 </code></pre>
 
-Or if you have a sub navigation and a controller which handles the subcategory of books, then you specify:
+The specified regexp is matched against the current URI (which is /books for the example's books_path). Please note that this feature is very powerful, but you have to define your regexp quite carefully. The regexp of the example above - /\/books/ - matches /books, /books/fiction, /books/drama as well as /store/books/fiction. If you only want a match for /books, you would have to change the regexp to /^\/books$/.
 
-<pre><code>class BooksFictionController < ApplicationController
-  navigation :fiction
-  #your actions here
-end
-</code></pre>
+This feature is also useful to highlight URLs with params, e.g. /book/5 or /books?show_page=3 etc.
 
-which activates the 'Book' primary navigation (since it's the parent of 'Fiction') and displays its sub navigation ('Fiction', 'History', 'Sports') with the 'Fiction' item as being active.
-
-Please note here that :fiction is a sub navigation item of :books. If you set the navigation to :fiction, :books is automatically highlighted, too.
-
-The second way to specify the active navigation is to call @current_navigation@ inside your actions, e.g.
-
-<pre><code>class BooksController < ApplicationController
-  navigation :books
-
-  #not really restful
-  def show_recommended_dvds
-    #...
-    current_navigation :dvds
-    render :template => 'my_template'
-  end
-
-end
-</code></pre>
-
-Calling @current_navigation@ in an action overrides the active navigation you have set with the class method @navigation@.
-
-**Please note:** If you have an explicit render-call in your action, make sure to call @current_navigation@ BEFORE @render@ (otherwise it will have no or even undesired effect).
+If you are upgrading from a version prior to 2.7.0, please be aware that this feature replaces and deprecates explicit highlighting using the controller-methods 'navigation' and 'current_navigation' which will be removed in version 3.0.0.
 
 <script src="http://static.getclicky.com/js" type="text/javascript"></script>
 <script type="text/javascript">clicky.init(140146);</script>
