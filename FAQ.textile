@@ -6,6 +6,8 @@ h3. Two items are selected at the same time. What am I doing wrong?
 
 h3. The method 'render_navigation' is undefined when rendering the view. How can I fix this?
 
+If you get an error like @undefined local variable or method `render_navigation' for #<ActionView::Base:0x506d080>@ when rendering the view, please make sure that you have added the simple-navigation gem as a gem-dependency in your environment.rb file.
+
 <hr/>
 
 h3. Only a part of my configured navigation gets rendered, the rest is just missing. What could be the problem?
