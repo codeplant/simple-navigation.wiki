@@ -128,7 +128,7 @@ h2. Upcoming Features
 * **Conditional navigation items**. Specify if- or unless-conditions for your navigation items, the items only will be rendered if the condition is true.
 * **Generate predefined stylesheets** (based on templates) when requested (e.g. rake task) for those who do not want to style their navigation on their own.
 * **Add more renderers**
-* **:except and :only options for 'navigation' (controllers)**
+* ** :except and :only options for 'navigation' (controllers)**
 
 h2. Where to get Help or give Feedback
 
