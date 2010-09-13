@@ -10,7 +10,7 @@ h2. Table of contents
 * [[Rendering]] - how to render your navigation in the views
 * [[Styling]] - how to style your navigation
 * [[Demonstration]] - a live demonstration of simple-navigation
-* [[FAQ]]
+* [[FAQ]] - frequently asked questions
 * [[Help]] - how to get help
 * [[Upcoming Features]]
 
