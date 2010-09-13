@@ -2,7 +2,7 @@ work in progress...
 
 h4. Two items are selected at the same time. What am I doing wrong?
 
-== <hr/> ==
+<hr/>
 
 h4. The method 'render_navigation' is undefined when rendering the view. How can I fix this?
 
