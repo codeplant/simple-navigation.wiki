@@ -1,0 +1,6 @@
+Some of the key features include:
+
+* define your navigation in a config file, not inside the views
+* create as many navigation levels as you like
+* render all your navigation levels as a nested tree or render each level separately. 
+* automatic highlighting of the active navigation item
