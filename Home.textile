@@ -77,8 +77,12 @@ end
 </code></pre>
 Of course you can optionally specify the active sub navigation with **current_navigation**.
 
-
 h2. In the View
+
+TODO:
+* rendering calls
+* generated outputs
+* mention Renderers...
 
 h2. Styling
 
