@@ -1,8 +1,8 @@
 Here are some ideas on what features to implement next:
 
-* **Generate predefined stylesheets** (based on templates) when requested (e.g. rake task) for those who do not want to style their navigation on their own.
-* **Add more renderers**
-* **except and only options for 'navigation' (controllers)**
+* Add more renderers
+* replace explicit highlighting in controllers with item-specific regexp in navigation config file
+* make simple-navigation agnostic. It should also work for sinatra and padrino apps
 
 <script src="http://static.getclicky.com/js" type="text/javascript"></script>
 <script type="text/javascript">clicky.init(140146);</script>
