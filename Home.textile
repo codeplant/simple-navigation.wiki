@@ -1,9 +1,10 @@
 !>http://simple-navigation-demo.andischacke.com/images/rails3_badge.png!
 
-Welcome to the simple-navigation wiki! simple-navigation is a ruby library for creating navigations (with multiple levels) for your Ruby on Rails application. To see the gem/plugin in action please visit the "online demo page":http://simple-navigation-demo.andischacke.com 
+Welcome to the simple-navigation wiki! To see the gem/plugin in action please visit the "online demo page":http://simple-navigation-demo.andischacke.com 
 
 h2. Table of contents
 
+* [[About]] - what is it and how does it work?
 * [[Installation]] - how to install the gem in your rails app
 * [[Configuration]] - how to configure your navigation and determine the active navigation item
 * [[Rendering]] - how to render your navigation in the views
