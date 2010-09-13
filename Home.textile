@@ -4,6 +4,16 @@ Welcome to the simple-navigation wiki! To see the gem/plugin in action please vi
 
 Note: the simple-navigation gem is ready for Rails 3 as of version 2.4.0.
 
+h2. Table of contents
+
+* [[Installation]] - how to install the gem in your rails app
+* [[Configuration]] - how to configure your navigation and determine the active navigation item
+* [[Rendering]] - how to render your navigation in the views
+* [[Styling]] - how to style your navigation
+* [[Demonstration]] - a live demonstration of simple-navigation
+* [[FAQ]]
+* [[Help]] - how to get help
+
 h2. Version 2 is here!
 
 There was a lot of feedback from the community in the past couple of months so it's definitely time for Release 2. The main new features are
