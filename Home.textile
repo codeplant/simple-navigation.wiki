@@ -1,1 +1,124 @@
 Welcome to the simple_navigation wiki!
+
+TODO: what is it, what is it not... 
+
+h2. Installation
+
+To install the simple-navigation plugin, go to your rails-directory and enter:
+
+<pre><code>$ script/plugin install git://github.com/andi/simple-navigation.git</code></pre>
+
+h2. Configuring your Navigation
+
+During the installation the file **config/navigation.rb** will be created. In this file you define your navigation items as illustrated in the following example:
+
+<pre><code>SimpleNavigation::Configuration.run do |navigation|  
+  navigation.items do |primary|
+    primary.item :books, 'Books', books_path
+    primary.item :music, 'Music', musics_path
+    primary.item :dvds, 'Dvds', dvds_path
+  end
+end
+</code></pre>
+
+This creates a primary navigation with three items (for an online store which sells books, music and dvds). For each item, you define 
+* a __key__ (used for identifying the active navigation item in the controllers)
+* a __name__ (string or a call to your I18n framework)
+* the __url__ that the item points to (use url_for, restful routes helper or a named route helper)
+
+If you want to define a sub navigation for a primary item you can specify a block for that item, e.g.
+
+<pre><code>primary.item :books, 'Books', books_path do |books|
+  books.item :fiction, 'Fiction', fiction_books_path
+  books.item :history, 'History', history_books_path
+  books.item :sports, 'Sports', sports_books_path
+end
+</code></pre>
+
+which defines two sub navigation items for 'Books'. 
+
+For further information on the config/navigation.rb file (more options etc...) check the comments in the generated file itsself.
+
+h2. In the Controller
+
+In the controllers you define which of the navigation items is active for which action... if your controllers are well structured (from a 'separation of concerns' point of view) then you probably just want the same navigation item to be active for all actions of a controller. So to have the 'Books' item being displayed as active you specify:
+
+<pre><code>class BooksController < ApplicationController
+  navigation :books
+  #your actions here
+end
+</code></pre>
+
+Or if you have a sub navigation and a controller which handles the subcategory of books, then you specify:
+
+<pre><code>class BooksDramaController < ApplicationController
+  navigation :books, :fiction
+  #your actions here
+end
+</code></pre>
+
+which activates the 'Book' primary navigation and displays its sub navigation ('Fiction', 'History', 'Sports') with the 'Fiction' item as being active.
+
+If you want to override the active navigation you set on the top of the controller class in one of your actions, just use
+
+<pre><code>class BooksController < ApplicationController
+  navigation :books
+
+  #not really restful
+  def show_recommended_dvds
+    #...
+    current_navigation :dvds
+  end
+
+end
+</code></pre>
+Of course you can optionally specify the active sub navigation with **current_navigation**.
+
+h2. In the View
+
+To generate the navigation in your view you have the following options:
+
+* Call **render_primary_navigation** to render the primary navigation ('Books', 'Music', 'Dvds')
+* Call **render_sub_navigation** to render the current sub navigation (i.e. 'Fiction', 'History', 'Sports' if the 'Books' primary navigation item is active)
+* Call **render_navigation** to render the primary navigation with the current sub navigation nested inside the active primary navigation item. 
+
+h3. Styling
+
+All the render_... methods generate their output using a renderer which can be configured in the config/navigation.rb file. The default renderer (when no specific renderer is defined) renders an Html unordered list. For example, render_primary_navigation for our example would output (with the 'Music' item being active):
+
+<pre><code><ul>
+  <li><a href="/books">Books</a></li>
+  <li class="selected"><a href="/musics" class="selected">Music</a></li>
+  <li><a href="/dvds">Dvds</a></li>
+</ul>
+</code></pre>
+
+As you can see the active navigation item has the class 'selected' applied on the li as well as the contained link element. The class applied to the active navigation item is configurable in the config/navigation.rb file. 
+
+It is usually a good idea to render a navigation as unordered list since you can style an Html list to basically look like anything you like using css. 
+
+h3. Styling Examples
+
+If you would like to see some examples (with downloadable css and sass files) head over to the online demo page:
+http://simple-navigation-demo.andischacke.com
+
+h2. Upcoming Features
+
+* **More than one navigation per rails app**. Introduce navigation contexts in order to be able have more than one navigation (e.g. one for your main navigation in your normal app and one for your admin-section (which uses a different navigation)). 
+* **Conditional navigation items**. Specify if- or unless-conditions for your navigation items, the items only will be rendered if the condition is true.
+* **Autogenerate id-attributes for the rendered ul- and li-tags**
+* **Generate predefined stylesheets** (based on templates) when requested (e.g. rake task) for those who do not want to style their navigation on their own.
+* **Add more renderers**
+* **:except and :only options for 'navigation' (controllers)
+
+* In the controller: navigation :my_nav, :except => '', :only => ''
+
+h2. Where to get Help or give Feedback
+
+Please use the following google group to give feedback or get help:
+
+<a href="http://groups.google.com/group/simple-navigation">Simple Navigation Users Group</a>
+
+<form action="http://groups.google.com/group/simple-navigation/boxsubscribe">
+  Email: <input type=text name=email>&nbsp;<input type=submit name="sub" value="Subscribe to the users group">
+</form><br/>
