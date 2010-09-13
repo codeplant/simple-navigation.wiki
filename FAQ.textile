@@ -122,6 +122,8 @@ To render the admin-navigation simply call:
 
 If you do not specify a context, the plugin loads and evaluates the default config file (config/navigation.rb).
 
+<hr/>
+
 h3(#q11). Can I conditionally render links to model edits only when a record is shown?
 
 Yes. Wrap your items in conditional logic where you check if the model is nil and if the model.id is nil (new record), e.g.
