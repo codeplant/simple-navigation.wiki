@@ -72,6 +72,15 @@ The procs you specify are evaluated in the context of the views, thus you can us
 
 The version of your gem must be >= 1.2.0 to use conditional navigation items.
 
+h4. Restful delete links
+
+If you need a navigation item that performs a destroy action (restfully spoken), you can specify :method => :delete as an option for your navigation item:
+
+<pre><code>primary.item :logout, 'logout', session_path, :method => :delete, :if => Proc.new { logged_in? }
+</code></pre>
+
+This works as of version 1.2.2.
+
 For further information on the config/navigation.rb file (more options etc...) check the comments in the generated file itsself.
 
 h2. In the Controller
