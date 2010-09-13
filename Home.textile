@@ -149,11 +149,11 @@ If you would like to see some examples (with downloadable css and sass files) go
 
 h2. Having more than one navigation in your application
 
-If you have more than one primary navigation in your application (i.e. multiple navigation contexts), you can provide a configuration-file for each of the contexts and specify the context for which you would render the navigation in your view. Let's say you have a main navigation in your app and in addition to that you have another navigation in the admin-section of your site (which possibly uses another layout). You configure your main navigation in the file **config/main_navigation.rb** and you have another configuration file for the admin navigation in **config/admin_navigation.rb**. To render the main navigation in the view you call
+If you have more than one primary navigation in your application (i.e. multiple navigation contexts), you can provide a configuration-file for each of the contexts and specify the context for which you would like to render the navigation in your view. Let's say you have a main navigation in your app and in addition to that you have another navigation in the admin-section of your site (which possibly uses another layout). You configure your main navigation in the file **config/main_navigation.rb** and you have another configuration file for the admin navigation in **config/admin_navigation.rb**. To render the main navigation in the view you call:
 
 <pre><code>render_navigation(:context => :main)</code></pre>
 
-To render the admin-navigation simply call
+To render the admin-navigation simply call:
 
 <pre><code>render_navigation(:context => :admin)</code></pre>
 
@@ -161,10 +161,9 @@ If you do not specify a context, the plugin loads and evaluates the default conf
 
 h2. Upcoming Features
 
-* **More than one navigation per rails app**. Introduce navigation contexts in order to be able have more than one navigation (e.g. one for your main navigation in your normal app and one for your admin-section (which uses a different navigation)). 
 * **Generate predefined stylesheets** (based on templates) when requested (e.g. rake task) for those who do not want to style their navigation on their own.
 * **Add more renderers**
-* ** :except and :only options for 'navigation' (controllers)**
+* **except and only options for 'navigation' (controllers)**
 
 h2. Ruby 1.9 Compliance
 
