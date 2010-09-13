@@ -1,6 +1,6 @@
 Welcome to the simple_navigation wiki!
 
-TODO: what is it, what is it not...
+TODO: what is it, what is it not... HALLO
 
 h2. Installation
 
