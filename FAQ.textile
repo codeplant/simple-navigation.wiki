@@ -6,13 +6,13 @@ h4. Two items are selected at the same time. What am I doing wrong?
 
 h4. The method 'render_navigation' is undefined when rendering the view. How can I fix this?
 
-h4. Only a part of my configured navigation gets rendered, the rest is just missing. What could be the problem?
+h3. Only a part of my configured navigation gets rendered, the rest is just missing. What could be the problem?
 
 Some of the earlier 2.x.x versions ignore errors that occur in the navigation config file. In case of an error the evaluation of the file just stops silently. This has been fixed in version x.x.x, so errors are propagated correctly. Please upgrade to the newest version to fix the problem.
 
 <hr/>
 
-h4. Can I provide the navigation items dynamically (e.g. from database) instead of using a config file?
+h3. Can I provide the navigation items dynamically (e.g. from database) instead of using a config file?
 
 Yes you can. However, this is currently kind of a hidden and undocumented feature that is still in its experimentation phase. If you need this, please contact me at andreas_dot_schacke_at_gmail_dot_com.
 
