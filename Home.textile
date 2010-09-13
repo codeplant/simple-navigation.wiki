@@ -9,8 +9,6 @@ simple-navigation is a ruby library for creating navigations (with multiple leve
 
 To see the gem/plugin in action please visit the "online demo page":http://simple-navigation-demo.andischacke.com 
 
-Note: the simple-navigation gem is ready for Rails 3 as of version 2.4.0.
-
 h2. Table of contents
 
 * [[Installation]] - how to install the gem in your rails app
