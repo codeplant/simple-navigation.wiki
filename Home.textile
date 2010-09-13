@@ -8,4 +8,4 @@ The release of version 2 is only a few days ahead. The code is ready to be packa
 * the active navigation item gets highlighted automatically (no more explicit configuration of the active item in the controllers needed)
 * improved and refactored codebase based on the feedback of the community
 
-As soon as the documentation is up to date, the new version will be released (check out the master branch if you're curious). Until then, please hang on to the 'documentation for release 1.4.2'
+As soon as the documentation is up to date, the new version will be released (check out the master branch if you're curious). Until then, please hang on to the documentation for [[Version 1.x.x]].
