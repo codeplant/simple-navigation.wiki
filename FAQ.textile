@@ -4,10 +4,10 @@
 * "Can I add a 'class' or 'id' attribute to the generated ul-elements?":#q4
 * "Can I add a 'class' or 'id' attribute to the generated li-elements?":#q5
 * "Can I add a custom attribute to the generated li-elements?":#q6
-* "":#q7
-* "":#q8
-* "":#q9
-* "":#q10
+* "Can I add a 'class' or 'id' attribute to the generated a-elements (the links itself)?":#q7
+* "Is it possible to place the navigation-config file in a location other than config/ ?":#q8
+* "Two items are selected at the same time. What am I doing wrong?":#q9
+* "Can I have more than one navigation-config file for a single rails app?":#q10
 
 h3(#q1). The method 'render_navigation' is undefined when rendering the view. How can I fix this?
 
