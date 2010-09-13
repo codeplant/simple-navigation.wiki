@@ -2,9 +2,9 @@ I'm currently working on version 3 of the plugin.
 
 The key features of the new version are:
 
-* supports Rails 3.0.0
-* supports Sinatra
-* supports Padrino
+* supports *Rails 3.0.0*
+* supports *Sinatra*
+* supports *Padrino*
 * explicit highlighting in rails controllers (through @navigation@ and @current_navigation@ methods) is still available, but has to be required explicitly
 * much cleaner code due to decoupling of rails
 * removed backwards compatibility to version 1 (everything removed has been deprecated in earlier version)
