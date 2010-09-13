@@ -1,7 +1,5 @@
 Welcome to the simple_navigation wiki!
 
-TODO: what is it, what is it not... 
-
 h2. Installation
 
 To install the simple-navigation plugin, go to your rails-directory and enter:
@@ -99,8 +97,7 @@ It is usually a good idea to render a navigation as unordered list since you can
 
 h3. Styling Examples
 
-If you would like to see some examples (with downloadable css and sass files) head over to the online demo page:
-http://simple-navigation-demo.andischacke.com
+If you would like to see some examples (with downloadable css and sass files) head over to the "online demo page":http://simple-navigation-demo.andischacke.com 
 
 h2. Upcoming Features
 
@@ -109,9 +106,7 @@ h2. Upcoming Features
 * **Autogenerate id-attributes for the rendered ul- and li-tags**
 * **Generate predefined stylesheets** (based on templates) when requested (e.g. rake task) for those who do not want to style their navigation on their own.
 * **Add more renderers**
-* **:except and :only options for 'navigation' (controllers)
-
-* In the controller: navigation :my_nav, :except => '', :only => ''
+* **:except and :only options for 'navigation' (controllers)**
 
 h2. Where to get Help or give Feedback
 
