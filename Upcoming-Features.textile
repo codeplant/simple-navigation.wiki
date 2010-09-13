@@ -1,0 +1,5 @@
+Here are some ideas on what features to implement next:
+
+* **Generate predefined stylesheets** (based on templates) when requested (e.g. rake task) for those who do not want to style their navigation on their own.
+* **Add more renderers**
+* **except and only options for 'navigation' (controllers)**
