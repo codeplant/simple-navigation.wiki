@@ -1,22 +1,22 @@
-h3. The method 'render_navigation' is undefined when rendering the view. How can I fix this?
+h3(#q1). The method 'render_navigation' is undefined when rendering the view. How can I fix this?
 
 If you get an error like @undefined local variable or method `render_navigation' for #<ActionView::Base:0x506d080>@ when rendering the view, please make sure that you have added the simple-navigation gem as a gem-dependency in your environment.rb file.
 
 <hr/>
 
-h3. Only a part of my configured navigation gets rendered, the rest is just missing. What could be the problem?
+h3(#q2). Only a part of my configured navigation gets rendered, the rest is just missing. What could be the problem?
 
 Some of the earlier 2.x.x versions ignore errors that occur in the navigation config file. In case of an error the evaluation of the file just stops silently. This has been fixed in version 2.2.3, so errors are propagated correctly again. Please upgrade to the newest version to fix the problem.
 
 <hr/>
 
-h3. Can I provide the navigation items dynamically (e.g. from database) instead of using a config file?
+h3(#q3). Can I provide the navigation items dynamically (e.g. from database) instead of using a config file?
 
 Yes you can. However, this is currently kind of a hidden and undocumented feature that is still in its experimentation phase. If you need this, please contact me at andreas_dot_schacke_at_gmail_dot_com.
 
 <hr/>
 
-h3. Can I add a 'class' or 'id' attribute to the generated ul-elements?
+h3(#q4). Can I add a 'class' or 'id' attribute to the generated ul-elements?
 
 You can set the class or id of the ul-element in the config file (for any level you like):
 
@@ -35,7 +35,7 @@ end
 
 <hr/>
 
-h3. Can I add a 'class' or 'id' attribute to the generated li-elements?
+h3(#q5). Can I add a 'class' or 'id' attribute to the generated li-elements?
 
 Yes. Just add an :id or :class option to the item definition:
 
@@ -48,7 +48,7 @@ end
 
 <hr/>
 
-h3. Can I add a custom attribute to the generated li-elements?
+h3(#q6). Can I add a custom attribute to the generated li-elements?
 
 Yes. Like specifying an id or class for you li-elements, just add your custom attribute as an option to the item definition. It will be added to the li-element as a custom attribute:
 
@@ -61,13 +61,13 @@ end
 
 <hr/>
 
-h3. Can I add a 'class' or 'id' attribute to the generated a-elements (the links itself)?
+h3(#q7). Can I add a 'class' or 'id' attribute to the generated a-elements (the links itself)?
 
 There's no way to do this. But usually you should find a solution without class or id attribute on the link itsself. You can always identify your anchor tag (for styling or javascript handling) by css-expression (using for example @li#my_nav_id a@). 
 
 <hr/>
 
-h3. Is it possible to place the navigation-config file in a location other than config/ ?
+h3(#q8). Is it possible to place the navigation-config file in a location other than config/ ?
 
 Yes. For example, if you would like to have your navigation config file in config/navigations/navigation.rb you can do this by adding an initializer to your app, let's say:
 
@@ -79,7 +79,7 @@ where you put the line:
 
 <hr/>
 
-h3. Two items are selected at the same time. What am I doing wrong?
+h3(#q9). Two items are selected at the same time. What am I doing wrong?
 
 This could have several reasons:
 
@@ -98,7 +98,7 @@ If you're relying on automatic highlighting based on the navigation item's URLs,
 
 <hr/>
 
-h3. Can I have more than one navigation-config file for a single rails app?
+h3(#q10). Can I have more than one navigation-config file for a single rails app?
 
 If you have more than one primary navigation in your application (i.e. multiple navigation contexts), you can provide a configuration-file for each of the contexts and specify the context for which you would like to render the navigation in your view. Let's say you have a main navigation in your app and in addition to that you have another navigation in the admin-section of your site (which possibly uses another layout). You configure your main navigation in the file @config/main_navigation.rb@ and you have another configuration file for the admin navigation in @config/admin_navigation.rb@. To render the main navigation in the view you call:
 
