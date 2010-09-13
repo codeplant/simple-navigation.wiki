@@ -27,7 +27,9 @@ If you want to define a sub navigation for a primary item you can specify a bloc
 end
 </code></pre>
 
-which defines two sub navigation items for 'Music'. For further information on the config/navigation.rb file check the comments in the file itsself.
+which defines two sub navigation items for 'Music'. 
+
+For further information on the config/navigation.rb file (more options etc...) check the comments in the generated file itsself.
 
 h2. In the Controllers
 
