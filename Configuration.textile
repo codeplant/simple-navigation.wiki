@@ -126,7 +126,7 @@ h3. Explicitly Highlighting an Item using Regular Expressions (as of version 2.7
 
 If you're having troubles with auto highlighting or you just want to have a more granular control of when to highlight an item you can define a regular expression for an item using the __:highlights_on__ option:
 
-<pre><code>primary.item :books, 'Books', books_path, :hightlights_on => /\/books/ do |books|
+<pre><code>primary.item :books, 'Books', books_path, :highlights_on => /\/books/ do |books|
 ...
 end
 </code></pre>
