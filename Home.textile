@@ -4,7 +4,7 @@ simple-navigation is a ruby gem for creating navigations (with multiple levels) 
 
 To see the gem/plugin in action please visit the "online demo":http://simple-navigation-demo.andischacke.com.
 
-By the way: I'm interested in who is using the simple-navigation gem. So if you are using the plugin for a public website, please add your site to following page: [[Who is using]]
+By the way: I'm interested in who is using the simple-navigation gem. So if you are using the plugin for a public website, please "add your site here":http://wiki.github.com/andi/simple-navigation/who-is-using.
 
 h2. Table of contents
 
