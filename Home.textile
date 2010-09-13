@@ -1,4 +1,4 @@
-Welcome to the simple_navigation wiki!
+Welcome to the simple_navigation wiki! To see the plugin in action please visit the "online demo page":http://simple-navigation-demo.andischacke.com 
 
 h2. Installation
 
@@ -97,7 +97,7 @@ It is usually a good idea to render a navigation as unordered list since you can
 
 h3. Styling Examples
 
-If you would like to see some examples (with downloadable css and sass files) head over to the "online demo page":http://simple-navigation-demo.andischacke.com 
+If you would like to see some examples (with downloadable css and sass files) go to the "online demo page":http://simple-navigation-demo.andischacke.com 
 
 h2. Upcoming Features
 
