@@ -6,6 +6,17 @@ h2. Installation
 
 h2. Configuring your Navigation
 
+During the installation the file **config/navigation.rb** will be created. In this file you define your navigation items as illustrated in the following example:
+
+<pre><code>SimpleNavigation::Configuration.run do |navigation|  
+  navigation.items do |primary|
+    primary.item :books, 'Books', books_path
+    primary.item :music, 'Music', musics_path
+    primary.item :dvds, 'Dvds', dvds_path
+  end
+end
+</code></pre>
+
 h2. In the Controllers
 
 h2. In the View
