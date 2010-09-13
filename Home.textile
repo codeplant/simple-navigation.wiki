@@ -23,7 +23,7 @@ h3. Install as GemPlugin (preferred)
 
 To install it as a GemPlugin (Rails >= 2.1 required) add the following line to your config/environment.rb:
 
-<pre><code>config.gem "simple-navigation", :lib => "simple_navigation"</code></pre>
+<pre><code>config.gem "simple-navigation"</code></pre>
 
 Then enter
 
