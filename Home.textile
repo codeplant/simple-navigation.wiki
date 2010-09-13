@@ -2,6 +2,10 @@ Welcome to the simple_navigation wiki!
 
 h2. Installation
 
+<pre><code>
+$ script/plugin install git://github.com/andi/simple-navigation.git
+</code></pre>
+
 h2. Configuring your Navigation
 
 h2. In the Controllers
