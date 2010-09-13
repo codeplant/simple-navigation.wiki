@@ -1,6 +1,17 @@
-work in progress...
-
 h3. Two items are selected at the same time. What am I doing wrong?
+
+This could have several reasons:
+
+* If you are using explicit highlighting in the controller, please make sure call @current_navigation@ BEFORE any render call:
+
+<pre><code>class YourController < ApplicationController
+
+def your_action
+  ...
+  current_navigation :home
+  render :template => 'home'
+end
+</code></pre>
 
 <hr/>
 
