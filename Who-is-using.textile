@@ -8,7 +8,7 @@ This is a list of public websites that are using simple-navigation. Please edit 
 * "http://www.monaqasat.com":http://www.monaqasat.com
 * "http://elektro-hoerter.de":http://elektro-hoerter.de
 * "http://www.quizbag.com":http://www.quizbag.com
-
+* "http://studiotalker.com":http://studiotalker.com
 
 
 
