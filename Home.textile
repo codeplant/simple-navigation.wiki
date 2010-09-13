@@ -22,12 +22,12 @@ This creates a primary navigation with three items. For each item, you define a 
 If you want to define a sub navigation for a primary item you can specify a block for that item, e.g.
 
 <pre><code>primary.item :music, 'Music', musics_path do |music|
-      music.item :rock, 'Rock', rock_musics_path
-      music.item :pop, 'Pop', pop_musics_path
-    end
+  music.item :rock, 'Rock', rock_musics_path
+  music.item :pop, 'Pop', pop_musics_path
+end
 </code></pre>
 
-which defines two sub navigation items for 'Music'.
+which defines two sub navigation items for 'Music'. For further information on the config/navigation.rb file check the comments in the file itsself.
 
 h2. In the Controllers
 
