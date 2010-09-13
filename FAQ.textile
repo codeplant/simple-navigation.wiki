@@ -16,7 +16,8 @@ h3. Can I add a 'class' or 'id' attribute to the generated ul-elements?
 
 You can set the class or id of the ul-element in the config file (for any level you like):
 
-    SimpleNavigation::Configuration.run do |navigation|
+
+<pre><code>SimpleNavigation::Configuration.run do |navigation|
         navigation.items do |primary|
             primary.dom_id = 'my_id'
             primary.dom_class = 'my_class'
@@ -27,7 +28,7 @@ You can set the class or id of the ul-element in the config file (for any level 
             end
         end
     end
-
+</code></pre>
 
 
 h3. Can I add a 'class' or 'id' attribute to the generated li-elements?
