@@ -58,7 +58,7 @@ which defines two sub navigation items for 'Books'.
 
 h4. Conditional Navigation Items
 
-If you want a navigation item to appear only if certain conditions apply (e.g. only showing an item linking to the admin-zone if the user is admin), you can use :if or :unless options specifying a proc that contains your condition:
+If you want a navigation item to appear only if certain conditions apply (e.g. only showing an item linking to the admin-zone if the user is admin), you can use :if or :unless options specifying a proc (or lambda) that contains your condition:
 
 <pre><code>primary.item :admin, 'Admin', admin_path, :if => Proc.new { current_user.admin? }
 </code></pre>
