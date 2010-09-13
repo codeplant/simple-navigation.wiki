@@ -6,9 +6,29 @@ h3. The method 'render_navigation' is undefined when rendering the view. How can
 
 h3. Only a part of my configured navigation gets rendered, the rest is just missing. What could be the problem?
 
+Some of the earlier 2.x.x versions ignore errors that occur in the navigation config file. In case of an error the evaluation of the file just stops silently. This has been fixed in version x.x.x, so errors are propagated correctly. Please upgrade to the newest version to fix the problem.
+
 h3. Can I provide the navigation items dynamically (e.g. from database) instead of using a config file?
 
+Yes you can. However, this is currently kind of a hidden and undocumented feature that is still in its experimentation phase. If you need this, please contact me at andreas_dot_schacke_at_gmail_dot_com.
+
 h3. Can I add a 'class' or 'id' attribute to the generated ul-elements?
+
+You can set the class or id of the ul-element in the config file (for any level you like):
+
+    SimpleNavigation::Configuration.run do |navigation|
+        navigation.items do |primary|
+            primary.dom_id = 'my_id'
+            primary.dom_class = 'my_class'
+            primary.item :my_primary_item, 'Home', home_path do |sub_nav|
+                sub_nav.dom_id = 'my_sub_nav_id'
+                sub_nav.dom_class = 'my_sub_nav_class'
+                sub_nav.item ...
+            end
+        end
+    end
+
+
 
 h3. Can I add a 'class' or 'id' attribute to the generated li-elements?
 
