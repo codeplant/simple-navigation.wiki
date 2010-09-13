@@ -86,12 +86,7 @@ h3. Styling
 
 All the render_... methods generate their output using a renderer which can be configured in the config/navigation.rb file. The default renderer (when no specific renderer is defined) renders an Html unordered list. For example, render_primary_navigation for our example would output (with the 'Music' item being active):
 
-<pre><code><ul>
-  <li><a href="/books">Books</a></li>
-  <li class="selected"><a href="/musics" class="selected">Music</a></li>
-  <li><a href="/dvds">Dvds</a></li>
-</ul>
-</code></pre>
+
 
 As you can see the active navigation item has the class 'selected' applied on the <li> as well as the contained <a> element. The class applied to the active navigation item is configurable in the config/navigation.rb file. 
 
