@@ -123,7 +123,7 @@ h3. Styling Examples
 If you would like to see some examples (with downloadable css and sass files) go to the "online demo page":http://simple-navigation-demo.andischacke.com 
 
 h2. Upcoming Features
-
+* **reload config-file on every request in development mode**
 * **More than one navigation per rails app**. Introduce navigation contexts in order to be able have more than one navigation (e.g. one for your main navigation in your normal app and one for your admin-section (which uses a different navigation)). 
 * **Conditional navigation items**. Specify if- or unless-conditions for your navigation items, the items only will be rendered if the condition is true.
 * **Generate predefined stylesheets** (based on templates) when requested (e.g. rake task) for those who do not want to style their navigation on their own.
