@@ -14,7 +14,7 @@ Then enter
 
 <pre><code>$ rake gems:install</code></pre> 
 
-If you have problems installing it this way or you depend on Rails < 2.1, please install it as a plugin
+If you have problems installing it this way or you depend on Rails < 2.1, please install it as a plugin.
 
 h3. Install as plugin
 
