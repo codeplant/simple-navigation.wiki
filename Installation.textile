@@ -10,16 +10,6 @@ Then enter
 
 <pre><code>$ rake gems:install</code></pre> 
 
-If you have problems installing it this way or you depend on Rails < 2.1, you can install the gem manually
-
-<pre><code>$ sudo gem install simple-navigation</code></pre> 
-
-and then require it in your code:
-
-<pre><code>require 'simple_navigation'</code></pre> 
-
-If you cannot install the gem, you still can install it as plugin.
-
 h3. Install as plugin
 
 Go to your rails-directory and enter:
