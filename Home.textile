@@ -1,14 +1,34 @@
-Welcome to the simple_navigation wiki! To see the plugin in action please visit the "online demo page":http://simple-navigation-demo.andischacke.com 
+Welcome to the simple-navigation wiki! To see the gem/plugin in action please visit the "online demo page":http://simple-navigation-demo.andischacke.com 
 
 h2. Installation
 
-To install the simple-navigation plugin, go to your rails-directory and enter:
+simple-navigation can be installed either as GemPlugin or as plugin.
+
+h3. Install as GemPlugin (preferred)
+
+To install it as a GemPlugin and you use Rails >= 2.1, add the following line to your config/environment.rb:
+
+<pre><code>config.gem "simple-navigation", :source => "http://gems.github.com"</code></pre>
+
+Then enter
+
+<pre><code>$ rake gems:install</code></pre> 
+
+If you have problems installing it this way or you depend on Rails < 2.1, please install it as a plugin
+
+h3. Install as plugin
+
+Go to your rails-directory and enter:
 
 <pre><code>$ script/plugin install git://github.com/andi/simple-navigation.git</code></pre>
 
 h2. Configuring your Navigation
 
-During the installation the file **config/navigation.rb** will be created. In this file you define your navigation items as illustrated in the following example:
+You configure your navigation in the file config/navigation.rb. To generate a template-file with comments in it (to have an easier start), call the following generator:
+
+<pre><code>$ script/generate navigation_config</code></pre>
+
+In the config/navigation.rb file you define your navigation items as illustrated in the following example:
 
 <pre><code>SimpleNavigation::Configuration.run do |navigation|  
   navigation.items do |primary|
