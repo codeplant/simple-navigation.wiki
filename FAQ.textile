@@ -1,10 +1,10 @@
 work in progress...
 
-h4. Two items are selected at the same time. What am I doing wrong?
+h3. Two items are selected at the same time. What am I doing wrong?
 
 <hr/>
 
-h4. The method 'render_navigation' is undefined when rendering the view. How can I fix this?
+h3. The method 'render_navigation' is undefined when rendering the view. How can I fix this?
 
 h3. Only a part of my configured navigation gets rendered, the rest is just missing. What could be the problem?
 
@@ -18,7 +18,7 @@ Yes you can. However, this is currently kind of a hidden and undocumented featur
 
 <hr/>
 
-h4. Can I add a 'class' or 'id' attribute to the generated ul-elements?
+h3. Can I add a 'class' or 'id' attribute to the generated ul-elements?
 
 You can set the class or id of the ul-element in the config file (for any level you like):
 
@@ -37,17 +37,17 @@ end
 </code></pre>
 
 
-h4. Can I add a 'class' or 'id' attribute to the generated li-elements?
+h3. Can I add a 'class' or 'id' attribute to the generated li-elements?
 
-h4. Can I add a custom attribute to the generated li-elements?
+h3. Can I add a custom attribute to the generated li-elements?
 
-h4. Can I add a 'class' or 'id' attribute to the generated a-elements (the links itself)?
+h3. Can I add a 'class' or 'id' attribute to the generated a-elements (the links itself)?
 
-h4. Is it possible to place the navigation-config file in a location other than config/ ?
+h3. Is it possible to place the navigation-config file in a location other than config/ ?
 
-h4. Can I have more than one navigation-config file for a single rails app?
+h3. Can I have more than one navigation-config file for a single rails app?
 
-h4. Having more than one navigation in your application
+h3. Having more than one navigation in your application
 
 If you have more than one primary navigation in your application (i.e. multiple navigation contexts), you can provide a configuration-file for each of the contexts and specify the context for which you would like to render the navigation in your view. Let's say you have a main navigation in your app and in addition to that you have another navigation in the admin-section of your site (which possibly uses another layout). You configure your main navigation in the file **config/main_navigation.rb** and you have another configuration file for the admin navigation in **config/admin_navigation.rb**. To render the main navigation in the view you call:
 
