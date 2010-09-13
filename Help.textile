@@ -1,6 +1,4 @@
-The easiest way to get help or give feedback is to post to the simple-navigation google group:
-
-<a href="http://groups.google.com/group/simple-navigation">Simple Navigation Users Group</a>
+The easiest way to get help or give feedback is to post to the "simple-navigation user group":http://groups.google.com/group/simple-navigation.
 
 <form action="http://groups.google.com/group/simple-navigation/boxsubscribe">
   Email: <input type='text' name='email' />&nbsp;<input type='submit' name="sub" value="Subscribe to the users group"/>
