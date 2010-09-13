@@ -1,6 +1,6 @@
 Here are some ideas on what features to implement next:
 
-* Add more renderers
+* add more renderers
 * replace explicit highlighting in controllers with item-specific regexp in navigation config file
 * make simple-navigation agnostic. It should also work for sinatra and padrino apps
 * enhance support and documentation for dynamically generated navigation items (coming from a db)
