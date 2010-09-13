@@ -1,1 +1,17 @@
 Welcome to the simple_navigation wiki!
+
+h2. Installation
+
+h2. Configuring your Navigation
+
+h2. In the Controllers
+
+h2. In the View
+
+h2. Styling
+
+h3. Examples
+
+h2. Upcoming Features
+
+h2. Where to get Help or give Feedback
