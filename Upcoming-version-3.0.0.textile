@@ -8,10 +8,13 @@ The key features of the new version are:
 * explicit highlighting in rails controllers (through @navigation@ and @current_navigation@ methods) is still available, but has to be required explicitly
 * much cleaner code due to decoupling of rails
 * removed backwards compatibility to version 1 (everything removed has been deprecated in earlier version)
+* new "public project with a sample application":http://github.com/andi/simple-navigation-demo running with Rails2, Rails3, Sinatra and Padrino
 
-The current beta version is @simple-navigation-3.0.0.beta1@ and can be installed with
+The current beta version is @simple-navigation-3.0.0.beta2@ and can be installed with
 
 @gem install --pre simple-navigation@
+
+If you would like to use simple-navigation in your sinatra or padrino app, please have a look at the "sinatra-simple-navigation gem":http://github.com/andi/sinatra-simple-navigation which is a sinatra extension that simplifies the integration of simple-navigation with sinatra or padrino.
 
 Feedback is always welcome. Please open an issue if you're having troubles with the beta release.
 
