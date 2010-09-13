@@ -119,7 +119,7 @@ h3. Explicit Highlighting in the Controllers
 
 There are two methods available in the controllers to explicitly set the active navigation. 
 
-First, there's the class method **navigation** that sets the active navigation for all actions of a controller. For example, if you have a BooksController and you want the 'Books' primary navigation item to be explicitly active for all action of that controller, just call
+First, there's the class method @navigation@ that sets the active navigation for all actions of a controller. For example, if you have a BooksController and you want the 'Books' primary navigation item to be explicitly active for all action of that controller, just call
 
 <pre><code>class BooksController < ApplicationController
   navigation :books
@@ -139,7 +139,7 @@ which activates the 'Book' primary navigation (since it's the parent of 'Fiction
 
 Please note here that :fiction is a sub navigation item of :books. If you set the navigation to :fiction, :books is automatically highlighted, too.
 
-The second way to specify the active navigation is to call **current_navigation** inside your actions, e.g.
+The second way to specify the active navigation is to call @current_navigation@ inside your actions, e.g.
 
 <pre><code>class BooksController < ApplicationController
   navigation :books
@@ -154,6 +154,6 @@ The second way to specify the active navigation is to call **current_navigation*
 end
 </code></pre>
 
-Calling **current_navigation** in an action overrides the active navigation you have set with the class method **navigation**.
+Calling @current_navigation@ in an action overrides the active navigation you have set with the class method @navigation@.
 
-**Please note:** If you have an explicit render-call in your action, make sure to call **current_navigation** BEFORE render (otherwise it will have no or even undesired effect).
+**Please note:** If you have an explicit render-call in your action, make sure to call @current_navigation@ BEFORE @render@ (otherwise it will have no or even undesired effect).
