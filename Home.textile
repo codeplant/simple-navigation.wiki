@@ -17,12 +17,6 @@ h2. Ruby 1.9 Compliance
 
 The simple-navigation gem is ruby 1.9 compliant.
 
-h2. Upcoming Features
-
-* **Generate predefined stylesheets** (based on templates) when requested (e.g. rake task) for those who do not want to style their navigation on their own.
-* **Add more renderers**
-* **except and only options for 'navigation' (controllers)**
-
 h2. Credits
 
 I would like to thank the whole community for the feedback and inspiration. Special thanks goes to "Jack Dempsey":http://jackndempsey.blogspot.com/, "Richard Hulse":http://richardhulse.blogspot.com/, "Gernot Kogler":http://www.kogler-informatik.ch/ and "Florian Hanke":http://github.com/floere/ for providing patches, enhancements, ideas and support.
