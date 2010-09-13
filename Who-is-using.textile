@@ -9,6 +9,7 @@ This is a list of public websites that are using simple-navigation. Please edit 
 * "http://elektro-hoerter.de":http://elektro-hoerter.de
 * "http://www.quizbag.com":http://www.quizbag.com
 * "http://studiotalker.com":http://studiotalker.com
+* "http://www.avatara.su":http://www.avatara.su
 
 
 
