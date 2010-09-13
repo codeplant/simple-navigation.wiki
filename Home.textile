@@ -128,7 +128,6 @@ h2. Upcoming Features
 * **Autogenerate id-attributes for the rendered ul- and li-tags**
 * **Generate predefined stylesheets** (based on templates) when requested (e.g. rake task) for those who do not want to style their navigation on their own.
 * **Add more renderers**
-* **Converting plugin to a GemPlugin**
 * **:except and :only options for 'navigation' (controllers)**
 
 h2. Where to get Help or give Feedback
