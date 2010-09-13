@@ -1,1 +1,2 @@
-To see a demo of the simple-navigation gem (including some styling examples), please visit "http://simple-navigation-demo.andischacke.com":http://simple-navigation-demo.andischacke.com
+To see a demo of the simple-navigation gem (including some styling examples), please visit 
+"http://simple-navigation-demo.andischacke.com":http://simple-navigation-demo.andischacke.com
