@@ -68,6 +68,8 @@ or if you want to show an item only if a user is logged in:
 <pre><code>primary.item :account, 'Account', account_path(@user), :unless => Proc.new { logged_in? }
 </code></pre>
 
+The procs you specify are evaluated in the context of the views, thus you can use all the methods and vars in your proc that are available in the views.
+
 The version of your gem must be >= 1.2.0 to use conditional navigation items.
 
 For further information on the config/navigation.rb file (more options etc...) check the comments in the generated file itsself.
@@ -139,7 +141,6 @@ If you would like to see some examples (with downloadable css and sass files) go
 h2. Upcoming Features
 
 * **More than one navigation per rails app**. Introduce navigation contexts in order to be able have more than one navigation (e.g. one for your main navigation in your normal app and one for your admin-section (which uses a different navigation)). 
-* **Conditional navigation items**. Specify if- or unless-conditions for your navigation items, the items only will be rendered if the condition is true.
 * **Generate predefined stylesheets** (based on templates) when requested (e.g. rake task) for those who do not want to style their navigation on their own.
 * **Add more renderers**
 * ** :except and :only options for 'navigation' (controllers)**
