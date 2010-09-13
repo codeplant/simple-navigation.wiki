@@ -210,6 +210,8 @@ The main method to render your navigation in the view is **render_navigation**. 
 * **:level** - this option determines which parts of your navigation are rendered with this render_navigation call. Use :level => :all to render all your levels at once. Use :level => 1 to render just the first level of your navigation. Use :level => 1..2 to render the first two levels of your navigation. **Defaults to :all**. See the code examples below for details.
 * **:expand_all** - Set :expand_all => true to render your navigation as a fully expanded tree. This is useful for javascript style menus like Superfish. **Defaults to false**.
 
+The following examples show how to use **render_navigation**.
+
 h3. Nested Navigation (like a Tree)
 
 Call
