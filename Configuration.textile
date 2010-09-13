@@ -156,4 +156,4 @@ end
 
 Calling **current_navigation** in an action overrides the active navigation you have set with the class method **navigation**.
 
-**Please note:** If you have an explicit render-call in your action, make sure to call **current_navigation** BEFORE render (otherwise it will have no or even undesired effect)
+**Please note:** If you have an explicit render-call in your action, make sure to call **current_navigation** BEFORE render (otherwise it will have no or even undesired effect).
