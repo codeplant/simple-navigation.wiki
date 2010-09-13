@@ -9,7 +9,7 @@ If you don't specify a renderer explicitly the plugin uses the list renderer by 
 
 Read on to render the navigation as 
 
-* Html list (default)
+* "Html list (default)":http://wiki.github.com/andi/simple-navigation/rendererlist
 * breadcrumbs
 * link list
 
