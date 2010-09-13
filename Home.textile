@@ -24,7 +24,7 @@ Go to your rails-directory and enter:
 
 h2. Configuring your Navigation
 
-You configure your navigation in the file config/navigation.rb. To generate a template-file with comments in it (to have an easier start), call the following generator:
+Your navigation is configured in the file config/navigation.rb. To generate a template-file with comments in it (to have an easier start), call the following generator:
 
 <pre><code>$ script/generate navigation_config</code></pre>
 
