@@ -26,7 +26,7 @@ h2. Credits
 
 I would like to thank the whole community for the feedback and inspiration. Special thanks goes to "Markus Schirp":http://github.com/mbj/, "Jack Dempsey":http://jackndempsey.blogspot.com/, "Richard Hulse":http://richardhulse.blogspot.com/, "Gernot Kogler":http://www.kogler-informatik.ch/ and "Florian Hanke":http://github.com/floere/ for providing patches, enhancements, ideas and support.
 
-Please also check out the "complete list of contributors":http://github.com/andi/simple-navigation/contributors. 
+Please also check out the complete list of "contributors":http://github.com/andi/simple-navigation/contributors. 
 
 
 <script src="http://static.getclicky.com/js" type="text/javascript"></script>
