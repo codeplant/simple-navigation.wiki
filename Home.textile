@@ -17,7 +17,10 @@ During the installation the file **config/navigation.rb** will be created. In th
 end
 </code></pre>
 
-This creates a primary navigation with three items. For each item, you define a key (used for identifying the active navigation item in the controller), a name and the url that the item points to.
+This creates a primary navigation with three items. For each item, you define 
+* a __key__ (used for identifying the active navigation item in the controller)
+* a __name__ (string or a call to your I18n framework)
+* the __url__ that the item points to (use url_for, restful routes helper or a named route helper)
 
 If you want to define a sub navigation for a primary item you can specify a block for that item, e.g.
 
