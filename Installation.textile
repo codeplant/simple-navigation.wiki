@@ -2,6 +2,8 @@ simple-navigation can be installed either as GemPlugin or as plugin.
 
 h3. Install as GemPlugin (preferred)
 
+h4. Rails 2.x
+
 To install it as a GemPlugin (Rails >= 2.1 required) add the following line to your config/environment.rb:
 
 <pre><code>config.gem "simple-navigation"</code></pre>
@@ -9,6 +11,12 @@ To install it as a GemPlugin (Rails >= 2.1 required) add the following line to y
 Then enter
 
 <pre><code>$ rake gems:install</code></pre> 
+
+h4. Rails 3.x
+
+To include the gem in your Rails 3 app, just add it to the Gemfile:
+
+@gem "simple-navigation"@
 
 h3. Install as plugin
 
