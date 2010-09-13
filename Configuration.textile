@@ -66,3 +66,91 @@ If you need a navigation item that performs a destroy action (restfully spoken),
 </code></pre>
 
 For further information on the config/navigation.rb file (more options etc...) check the comments in the generated file itself.
+
+h2. Highlighting the active Navigation Item
+
+Once you have defined your navigation you may ask yourself how to mark a specific navigation item as selected (ie. highlighted). There are basically three circumstances which can mark a navigation item as selected:
+
+* *Automatic highlighting* - Since version 2 there is a feature called 'auto highlighting' which is turned on by default. With auto highlighting turned on the url that has been defined for the navigation item (in the config file) is matched against the current request's url. If there is a match, the item is marked as selected.
+* *Explicit highlighting in the controllers* - In the controllers you can explicitly configure which items are highlighted.
+* *Sub navigation is selected* - If you have more than one level of navigation and a sub navigation of an item is selected, that item (i.e. the parent) also gets marked as selected.
+
+
+h3. Automatic Highlighting
+
+As described above with automatic highlighting enabled a navigation item is marked as selected if its url matches the current request's url. This probably works for about 80% of the use cases. That's why it's turned on by default. However, depending on your application and navigation setup you might encounter two categories of problems:
+
+h4. An item that you think should be auto highlighted is not
+
+This situation might occur for
+
+* urls with dynamic params, e.g. if you are displaying a paged list with the current offset as param and the highlighted navigation item should be the same for the whole paging process
+* incomplete navigations, e.g. you have defined a top level navigation (e.g. Account) that actually has sub pages (e.g. User Data, Settings) but you don't have a sub navigation that stands for these sub pages. In that case you probably want the top level navigation to be highlighted for all the sub pages, thus auto highlighting cannot help here.
+
+The solution for those kinds of problems is to explicitly define the active navigation items in the corresponding controllers (see below).
+
+h4. An item should not be auto highlighted but nonetheless is
+
+This situation should rarely occur. If it does you can always disable the automatic highlighting feature either globally or for a specific navigation level.
+
+To disable it globally for the whole plugin, set
+
+<pre><code>SimpleNavigation::Configuration.run do |navigation|  
+  navigation.auto_highlight = false
+  navigation.items do |primary|
+  ...
+  end
+end
+</code></pre>
+
+To turn it off for specific level (e.g. the primary navigation), set
+
+<pre><code>SimpleNavigation::Configuration.run do |navigation|  
+  navigation.items do |primary|
+    primary.auto_highlight = false
+    ...
+  end
+end
+</code></pre>
+
+There might be other cases where auto highlighting doesn't work. Please drop me a line if you experience such problems.
+
+h3. Explicit Highlighting in the Controllers
+
+There are two methods available in the controllers to explicitly set the active navigation. 
+
+First, there's the class method **navigation** that sets the active navigation for all actions of a controller. For example, if you have a BooksController and you want the 'Books' primary navigation item to be explicitly active for all action of that controller, just call
+
+<pre><code>class BooksController < ApplicationController
+  navigation :books
+  #your actions here
+end
+</code></pre>
+
+Or if you have a sub navigation and a controller which handles the subcategory of books, then you specify:
+
+<pre><code>class BooksFictionController < ApplicationController
+  navigation :fiction
+  #your actions here
+end
+</code></pre>
+
+which activates the 'Book' primary navigation (since it's the parent of 'Fiction') and displays its sub navigation ('Fiction', 'History', 'Sports') with the 'Fiction' item as being active.
+
+Please note here that :fiction is a sub navigation item of :books. If you set the navigation to :fiction, :books is automatically highlighted, too.
+
+The second way to specify the active navigation is to call **current_navigation** inside your actions, e.g.
+
+<pre><code>class BooksController < ApplicationController
+  navigation :books
+
+  #not really restful
+  def show_recommended_dvds
+    #...
+    current_navigation :dvds
+  end
+
+end
+</code></pre>
+
+Calling **current_navigation** in an action overrides the active navigation you have set with the class method **navigation**.
