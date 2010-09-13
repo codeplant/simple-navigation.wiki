@@ -43,7 +43,7 @@ end
 
 h3. Can I add a 'class' or 'id' attribute to the generated li-elements?
 
-Yes. just add an :id or :class option to the item definition:
+Yes. Just add an :id or :class option to the item definition:
 
 <pre><code>SimpleNavigation::Configuration.run do |navigation|
   navigation.items do |primary|
@@ -56,9 +56,20 @@ end
 
 h3. Can I add a custom attribute to the generated li-elements?
 
+Yes. Like specifying an id or class for you li-elements, just add your custom attribute as an option to the item definition. It will be added to the li-element as a custom attribute:
+
+<pre><code>SimpleNavigation::Configuration.run do |navigation|
+  navigation.items do |primary|
+    primary.item :my_primary_item, 'Home', home_path, :my_attribute => 'value'
+  end
+end
+</code></pre>
+
 <hr/>
 
 h3. Can I add a 'class' or 'id' attribute to the generated a-elements (the links itself)?
+
+There's no way to do this. But usually you should find a solution without class or id attribute on the link itsself. You can always identify your anchor tag (for styling or javascript handling) by css-expression (using for example @li#my_nav_id a@). 
 
 <hr/>
 
