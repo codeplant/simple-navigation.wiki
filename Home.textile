@@ -165,5 +165,5 @@ Please use the following google group to give feedback or get help:
 <a href="http://groups.google.com/group/simple-navigation">Simple Navigation Users Group</a>
 
 <form action="http://groups.google.com/group/simple-navigation/boxsubscribe">
-  Email: <input type=text name=email>&nbsp;<input type=submit name="sub" value="Subscribe to the users group">
+  Email: <input type='text' name='email' />&nbsp;<input type='submit' name="sub" value="Subscribe to the users group"/>
 </form><br/>
