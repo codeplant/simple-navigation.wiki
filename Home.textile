@@ -43,7 +43,7 @@ This creates a primary navigation with three items (for an online store which se
 * a __key__ (used for identifying the active navigation item in the controllers)
 * a __name__ (string or a call to your I18n framework)
 * the __url__ that the item points to (use url_for, restful routes helper or a named route helper)
-* optionally you can add __html_options__ that are passed on to the rendered navigation items
+* optionally you can add __html-options__ that are passed on to the rendered navigation items (e.g. class, id etc.)
 
 If you want to define a sub navigation for a primary item you can specify a block for that item, e.g.
 
@@ -55,6 +55,20 @@ end
 </code></pre>
 
 which defines two sub navigation items for 'Books'. 
+
+h4. Conditional Navigation Items
+
+If you want a navigation item to appear only under certain conditions (e.g. only showing an item linking to the admin-zone if the user is admin), you can use __:if__ or __:unless__ as options and specify a proc that contains your condition:
+
+<pre><code>primary.item :admin, 'Admin', admin_path, :if => Proc.new { current_user.admin? }
+</code></pre>
+
+or if you want to show an item only if a user is logged in:
+
+<pre><code>primary.item :account, 'Account', account_path(@user), :unless => Proc.new { logged_in? }
+</code></pre>
+
+The version of your gem must be >= 1.2.0 to use conditional navigation items.
 
 For further information on the config/navigation.rb file (more options etc...) check the comments in the generated file itsself.
 
