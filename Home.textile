@@ -15,5 +15,9 @@ h2. Styling
 h3. Examples
 
 h2. Upcoming Features
+* Conditional navigation items (only show an item whe a condition is fulfilled)
+* Multiple navigations for a rails app (i.e. navigation contexts)
+* In the controller: navigation :my_nav, :except => '', :only => ''
+* Generate sass or css files with sample styles upon request
 
 h2. Where to get Help or give Feedback
