@@ -10,6 +10,7 @@
 * "Can I have more than one navigation-config file for a single rails app?":#q10
 * "Can I conditionally render links to model edits only when a record is shown?":#q11
 * "The :if parameter doesn't stop my link helpers from firing. The item doesn't display, but still raises an exception. How can I fix this?":#q12
+* "I used the controller methods 'navigation' and 'current_navigation' to explicitly set the current navigation. What happened to them in version 3.x?":#q13
 
 h3(#q1). The method 'render_navigation' is undefined when rendering the view. How can I fix this?
 
@@ -145,5 +146,13 @@ That's right. The specified item (incl. its url) still gets evaluated even if th
 end
 </code></pre>
 
-<script src="http://static.getclicky.com/js" type="text/javascript"></script>
-<script type="text/javascript">clicky.init(140146);</script>
+
+<hr/>
+
+h3(#q13). I used the controller methods 'navigation' and 'current_navigation' to explicitly set the current navigation. What happened to them in version 3.x?
+
+The controller methods @navigation@ and @current_navigation@ have been removed from version 3.0 in favor of the new option :highlights_on. If you are absolutely dependent on these methods you can use them, but you have to require them explicitly:
+
+In your rails app, add an initializer @config/initializers/simple_navigation.rb@ with the following content:
+
+@require 'simple_navigation/rails_controller_methods'@ 
