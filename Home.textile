@@ -30,6 +30,3 @@ I would like to thank the whole community for the feedback and inspiration. Spec
 
 Please also check out the complete list of "contributors":http://github.com/andi/simple-navigation/contributors. 
 
-
-<script src="http://static.getclicky.com/js" type="text/javascript"></script>
-<script type="text/javascript">clicky.init(140146);</script>
