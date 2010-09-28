@@ -16,6 +16,10 @@ To include the gem in your Rails 3 app, just add it to the Gemfile:
 
 @gem "simple-navigation"@
 
+and run
+
+@bundle install@
+
 h2. Sinatra or Padrino
 
 Please use the [[sinatra-simple-navigation gem|http://github.com/andi/sinatra-simple-navigation]]. This is a wrapper gem which simplifies the integration of simple-navigation into your sinatra and padrino apps.
