@@ -30,7 +30,7 @@ Yes you can. However, this is currently kind of a hidden and undocumented featur
 
 <hr/>
 
-h3(#q4). Can I add a 'class' or 'id' attribute to the generated ul-elements?
+h3(#q4). Can I add a 'class' or 'id' attribute to the generated ul-elements (when rendering the content as list)?
 
 You can set the class or id of the ul-element in the config file (for any level you like):
 
@@ -49,7 +49,7 @@ end
 
 <hr/>
 
-h3(#q5). Can I add a 'class' or 'id' attribute to the generated li-elements?
+h3(#q5). Can I add a 'class' or 'id' attribute to the generated li-elements (when rendering the content as list)?
 
 Yes. Just add an :id or :class option to the item definition:
 
@@ -62,7 +62,7 @@ end
 
 <hr/>
 
-h3(#q6). Can I add a custom attribute to the generated li-elements?
+h3(#q6). Can I add a custom attribute to the generated li-elements (when rendering the content as list)?
 
 Yes. Like specifying an id or class for you li-elements, just add your custom attribute as an option to the item definition. It will be added to the li-element as a custom attribute:
 
@@ -77,7 +77,16 @@ end
 
 h3(#q7). Can I add a 'class' or 'id' attribute to the generated a-elements (the links itself)?
 
-There's no way to do this. But usually you should find a solution without class or id attribute on the link itsself. You can always identify your anchor tag (for styling or javascript handling) by css-expression (using for example @li#my_nav_id a@). 
+Yes, this is possible as of version 3.0.0. In the options of an item, you can add a :link key with the options for the link, e.g.
+
+<pre><code>SimpleNavigation::Configuration.run do |navigation|
+  navigation.items do |primary|
+    primary.item :my_primary_item, 'Home', home_path, :class => 'li_class', :link => {:class => 'link_class', :title => 'my_title'}
+  end
+end
+</code></pre>
+
+The link options will be added as attributes to the generated a-tag. Using this option for the links or breadcrumbs renderer has no effect since all the options are applied to the a-tag anyways.
 
 <hr/>
 
