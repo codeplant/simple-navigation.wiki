@@ -1,6 +1,8 @@
 By default your navigation is configured in the file config/navigation.rb. To generate a template-file with comments in it (to have an easier start), call the following generator:
 
-<pre><code>$ script/generate navigation_config</code></pre>
+<pre><code>(Rails 2) $ script/generate navigation_config</code></pre>
+
+<pre><code>(Rails 3) $ rails generate navigation_config</code></pre>
 
 In the config/navigation.rb file you define your navigation items as illustrated in the following example:
 
