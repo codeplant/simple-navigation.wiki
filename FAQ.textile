@@ -26,7 +26,7 @@ Some of the earlier 2.x.x versions ignore errors that occur in the navigation co
 
 h3(#q3). Can I provide the navigation items dynamically (e.g. from database) instead of using a config file?
 
-Yes you can. However, this is currently kind of a hidden and undocumented feature that is still in its experimentation phase. A quick overview of this feature can be found here: "http://github.com/andi/simple-navigation/issues#issue/10":http://github.com/andi/simple-navigation/issues#issue/10. Be aware that this feature is currently 'work in progress'.
+Yes you can. Please refer to "http://github.com/andi/simple-navigation/wiki/Dynamic-Navigation-Items":http://github.com/andi/simple-navigation/wiki/Dynamic-Navigation-Items for more details.
 
 <hr/>
 
