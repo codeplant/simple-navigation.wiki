@@ -76,6 +76,10 @@ If you need a navigation item that performs a destroy action (restfully spoken),
 
 For further information on the config/navigation.rb file (more options etc...) check the comments in the generated file itself.
 
+h4. Providing the navigation items dynamically
+
+In case your navigation is based on dynamic content (e.g. a user specific navigation stored in the database) you can provide the navigation items dynamically. Please see [[Dynamic Navigation Items]] for details.
+
 h2. Highlighting the active Navigation Item
 
 Once you have defined your navigation you may ask yourself how to mark a specific navigation item as selected (ie. highlighted). There are basically three circumstances which can mark a navigation item as selected:
