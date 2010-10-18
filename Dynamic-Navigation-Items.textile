@@ -25,7 +25,7 @@ h3. Example using an array of hashes
   ]}, {...next primary item...}
 ]</code></pre>
 
-How you generate that hash is completely up to you. The most common way will be that you have a models that you can extract that information from. As stated above, if you have objects/models that already respond to those methods, you don't have to convert them into a hash.
+How you generate that hash is completely up to you. The most common way will be that you have models that you can extract that information from. As stated above, if you have objects/models that already respond to those methods, you don't have to convert them into a hash.
 
 h3. Mixing static and dynamic content
 
