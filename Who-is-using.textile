@@ -1,5 +1,6 @@
 This is a list of public websites that are using simple-navigation. Please edit this page and add your site here.
 
+* "http://www.foodandwine.com":http://www.foodandwine.com
 * "http://www.twixtel.ch":http://www.twixtel.ch
 * "http://www.falterin.ch":http://www.falterin.ch
 * "http://hopkinsbio.org":http://hopkinsbio.org
