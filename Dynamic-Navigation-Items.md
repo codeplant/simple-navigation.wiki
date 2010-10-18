@@ -16,3 +16,17 @@ and optionally
 * options -  all the options for the item
 * items - the item's subnavigation items (again, an array of either objects or hashes)
 
+h3. Example using an array of hashes
+
+<pre><code>@my_items = [
+  {:key => :main, :name => 'Main', :url => '/main', :options => {your options here}, :items => [
+    {:key => :sub1, :name => 'Submenu 1', :url => '/sub1'},
+    {:key => :sub2, :name => 'Submenu 2', :url => '/sub2'}
+  ]}, {...next primary item...}
+]</code></pre>
+
+How you generate that hash is completely up to you. The most common way will be that you have a models that you can extract that information from. As stated above, if you have objects/models that already respond to those methods, you don't have to convert them into a hash.
+
+h3. Mixing static and dynamic content
+
+If you would like to mix static and dynamic menu content, you have to provide ALL the items dynamically and mix the static content into the items yourself.
