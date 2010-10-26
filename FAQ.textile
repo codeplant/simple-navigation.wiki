@@ -148,7 +148,7 @@ end
 
 h3(#q12). The :if parameter doesn't stop my url_helpers from firing which raises an exception. How can I fix this?
 
-In the navigation config file, if you are using an url_helper to generate the URL to a resource which should only be evaluated in certain circumstances, yo usually add an :if option to the item's definition, e.g.
+In the navigation config file, if you are using an url_helper to generate the URL to a resource which should only be evaluated in certain circumstances, you usually add an :if option to the item's definition, e.g.
 
 <pre><code>primary.item :account, 'Account', account_path(@current_user), :if => Proc.new {logged_in?}</code></pre>
 
