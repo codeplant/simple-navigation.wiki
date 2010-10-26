@@ -9,7 +9,7 @@
 * "Two items are selected at the same time. What am I doing wrong?":#q9
 * "Can I have more than one navigation-config file for a single rails app?":#q10
 * "Can I conditionally render links to model edits only when a record is shown?":#q11
-* "The :if parameter doesn't stop my link helpers from firing. The item doesn't display, but still raises an exception. How can I fix this?":#q12
+* "The :if parameter doesn't stop my url_helpers from firing which raises an exception. How can I fix this?":#q12
 * "I used the controller methods 'navigation' and 'current_navigation' to explicitly set the current navigation. What happened to them in version 3.x?":#q13
 
 h3(#q1). The method 'render_navigation' is undefined when rendering the view. How can I fix this?
@@ -146,15 +146,15 @@ end
 
 <hr/>
 
-h3(#q12). The :if parameter doesn't stop my link helpers from firing. The item doesn't display, but still raises an exception. How can I fix this?
+h3(#q12). The :if parameter doesn't stop my url_helpers from firing which raises an exception. How can I fix this?
 
-That's right. The specified item (incl. its url) still gets evaluated even if the :if param is false. If you have code in your item definitition that should only get evaluated on certain circumstances, please wrap your item in conditional logic instead to prevent link helpers from evaluating, e.g.
+In the navigation config file, if you are using an url_helper to generate the URL to a resource which should only be evaluated in certain circumstances, yo usually add an :if option to the item's definition, e.g.
 
-<pre><code>unless condition?
-  p.item :key, 'text', link
-end
-</code></pre>
+<pre><code>primary.item :account, 'Account', account_path(@current_user), :if => Proc.new {logged_in?}</code></pre>
 
+So the url should only be evaluated if the user is logged in (and a @current_user variable is present). The problem is that the url_helper @account_path@ fires as soon the config file is evaluated and before the :if param has been taken into consideration. To make this work you have to wrap your url_helper in a Proc as well, i.e.
+
+<pre><code>primary.item :account, 'Account', Proc.new {account_path(@current_user)}, :if => Proc.new {logged_in?}</code></pre>
 
 <hr/>
 
