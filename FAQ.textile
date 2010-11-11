@@ -98,7 +98,7 @@ Yes. For example, if you would like to have your navigation config file in confi
 
 where you put the line:
 
-@SimpleNavigation.config_file_path = File.join(RAILS_ROOT, 'config', 'navigations')@
+@SimpleNavigation.config_file_path = File.join(Rails.root, 'config', 'navigations')@
 
 <hr/>
 
