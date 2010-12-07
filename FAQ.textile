@@ -100,6 +100,8 @@ where you put the line:
 
 @SimpleNavigation.config_file_path = File.join(Rails.root, 'config', 'navigations')@
 
+Important note for Rails3 users: don't put the navigation files anywhere inside the app folder (they will get autoloaded by rails - you would not want that)
+
 <hr/>
 
 h3(#q9). Two items are selected at the same time. What am I doing wrong?
