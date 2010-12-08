@@ -1,6 +1,30 @@
-There might be several occasions where the content of the navigation is not static but should be dynamically loaded. Examples for this would be a CMS which has dynamic pages or a user who can specify it's own navigation etc...
+There might be several occasions where the content of the navigation is not static but should be dynamically loaded. In some cases you just want to add dynamic names and urls to menu items configured in the navigation.rb file (this is useful for breadcrumb trails), and in other cases you might want to render a completely ad-hoc menu structure (examples for this would be a CMS which has dynamic pages or a user who can specify it's own navigation etc).  Simple-navigation handles both cases.
 
-In such circumstances you can provide the navigation items dynamically in the @render_navigation@ call, i.e. in your view call:
+h2. Dynamic items
+
+The navigation.rb file is evaluated for each call to render(), so you can use code in the items as long as you take care to make that code work in all cases.  For example, say we have a Rails application that manages people, who have names:
+
+<pre>
+    primary.item :home, 'Home', root_path do |sub_nav|
+      sub_nav.item(:people, 'People', people_path, :highlights_on => /people/) do |person|
+        person.item :person, @person.try(:name), url_for(@person), :highlights_on => /people\/[0-9]+/
+        person.item :new_person, 'New Person', new_person_path, :highlights_on => /people\/new$/
+      end
+    end
+</pre>
+
+This might not be too useful in a menu, but it could be helpful in a breadcrumb trail:
+
+<pre>
+  render_navigation :level => 1..2 # will render the "home" and "people" link for menus
+  render_navigation(:renderer => :breadcrumbs, :join_with => ' / ') # will render a list of breadcrumbs
+</pre>
+
+Note the calls to @person.try(:name) and url_for(@person), which will render an item with the name and url of the currently-selected person.  Be careful, though, because this code will be called for other controllers besides the person controller so the code can't crash if @person is nil.
+
+h2. Ad-hoc menus
+
+Simple-navigation allows you to provide the navigation items dynamically in the @render_navigation@ call, i.e. in your view call:
 
 <pre><code>render_navigation :items => @my_items
 </code></pre>
