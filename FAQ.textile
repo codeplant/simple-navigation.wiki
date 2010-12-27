@@ -11,6 +11,7 @@
 * "Can I conditionally render links to model edits only when a record is shown?":#q11
 * "The :if parameter doesn't stop my url_helpers from firing which raises an exception. How can I fix this?":#q12
 * "I used the controller methods 'navigation' and 'current_navigation' to explicitly set the current navigation. What happened to them in version 3.x?":#q13
+* "Can I just render the name of the currently active navigation item?":#q14
 
 h3(#q1). The method 'render_navigation' is undefined when rendering the view. How can I fix this?
 
@@ -167,3 +168,9 @@ The controller methods @navigation@ and @current_navigation@ have been removed f
 In your rails app, add an initializer @config/initializers/simple_navigation.rb@ with the following content:
 
 @require 'simple_navigation/rails_controller_methods'@ 
+
+<hr/>
+
+h3(#q14). Can I just render the name of the currently active navigation item?
+
+Yes. Use the helper method @active_navigation_item_name@ in your views. See [[Active Navigation Item Name]] for more details.
