@@ -5,4 +5,4 @@ In addition to *render_navigation* there is another helper method called @active
 </pre>
 
 You can pass the following options to @active_navigation_item_name@:
-* **:level** - this option determines which for which level you want to render the name of the currently active navigation item. Use :level => :all to render the name of the most specific/deepest item possible. Use a specific level (e.g. :level => 1) to always render the active item name of the same level. **Defaults to :all**. 
+* **:level** - this option determines for which level you want to render the name of the currently active navigation item. Use :level => :all to render the name of the most specific/deepest item possible. Use a specific level (e.g. :level => 1) to always render the active item name of the same level. **Defaults to :all**. 
