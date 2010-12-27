@@ -9,8 +9,8 @@ If you don't specify a renderer explicitly the plugin uses the list renderer by 
 
 Read on to render the navigation as 
 
-* "Html list":http://wiki.github.com/andi/simple-navigation/rendererlist (default)
-* "breadcrumbs":http://wiki.github.com/andi/simple-navigation/rendererbreadcrumbs
+* "Html list":http://github.com/andi/simple-navigation/wiki/Renderer::List (default)
+* "breadcrumbs":http://github.com/andi/simple-navigation/wiki/Renderer::Breadcrumbs
 * link list (TODO)
 
 In addition to render the navigation, you also have the option to just render the name of the currently active item. See [[Active Navigation Item Name]] for more details.
