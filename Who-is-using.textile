@@ -14,3 +14,4 @@ This is a list of public websites that are using simple-navigation. Please edit 
 * "http://www.avatara.su":http://www.avatara.su
 * "http://autohaus-beyer.com":http://autohaus-beyer.com
 * "http://www.agfam.ch":http://www.agfam.ch
+* "http://wyjadacze.pl":http://wyjadacze.pl
