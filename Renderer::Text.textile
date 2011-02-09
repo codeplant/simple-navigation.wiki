@@ -1,5 +1,3 @@
-_*Not yet released*_
-
 The text renderer does not generate any html markup, but only renders the navigation items as plain text (similar to breadcrumbs, but without any links etc.). This can be used for creating dynamic page titles.
 
 Consider this navigation again:
