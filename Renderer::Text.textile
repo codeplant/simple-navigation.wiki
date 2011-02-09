@@ -25,3 +25,13 @@ When rendered as text and the second level item :sports is active, the text rend
 You can pass the following options to **render_navigation** when using the text renderer:
 * **:renderer** - set to :text to use the text renderer
 * **:join_with** - to specify the character or string which should be used to join your items. **Defaults to a space**. If you change this option, do not forget to also specify the whitespace around your join character, e.g. :join_with => " &amp;gt; ". It's safer to use escaped html characters when using special characters. You could even consider to escape the whitespace (:join_with => "&amp;nbsp;&amp;gt;&amp;nbsp;").
+
+To set a dynamic page title based on your current navigation, you can use code like this (using haml):
+
+<pre><code>%html
+  %head
+    %title= "My site name - " + render_navigation(:renderer => :text, :join_with => ' - ')
+  %body
+    ...
+</code></pre>
+
