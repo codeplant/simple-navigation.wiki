@@ -1,0 +1,27 @@
+_*Not yet released*_
+
+The text renderer does not generate any html markup, but only renders the navigation items as plain text (similar to breadcrumbs, but without any links etc.). This can be used for creating dynamic page titles.
+
+Consider this navigation again:
+
+<pre><code>SimpleNavigation::Configuration.run do |navigation|  
+  navigation.items do |primary|
+    primary.item :books, 'Books', books_path do |books|
+      books.item :fiction, 'Fiction', fiction_books_path
+      books.item :history, 'History', history_books_path
+      books.item :sports, 'Sports', sports_books_path
+    end
+    primary.item :music, 'Music', musics_path
+    primary.item :dvds, 'Dvds', dvds_path
+  end
+end
+</code></pre>
+
+When rendered as text and the second level item :sports is active, the text renderer outputs the active primary navigation and the active subnavigation as plain text concatenated with a customizable character, i.e.:
+
+<pre><code>Books - Sports
+</code></pre>
+
+You can pass the following options to **render_navigation** when using the text renderer:
+* **:renderer** - set to :text to use the text renderer
+* **:join_with** - to specify the character or string which should be used to join your items. **Defaults to a space**. If you change this option, do not forget to also specify the whitespace around your join character, e.g. :join_with => " &amp;gt; ". It's safer to use escaped html characters when using special characters. You could even consider to escape the whitespace (:join_with => "&amp;nbsp;&amp;gt;&amp;nbsp;").
