@@ -12,5 +12,6 @@ Read on to render the navigation as
 * "Html list":http://github.com/andi/simple-navigation/wiki/Renderer::List (default)
 * "Breadcrumbs":http://github.com/andi/simple-navigation/wiki/Renderer::Breadcrumbs
 * "Links list":http://github.com/andi/simple-navigation/wiki/Renderer::Links
+* "Text items":http://github.com/andi/simple-navigation/wiki/Renderer::Text
 
 In addition to render the navigation, you also have the option to just render the name of the currently active item. See [[Active Navigation Item Name]] for more details.
