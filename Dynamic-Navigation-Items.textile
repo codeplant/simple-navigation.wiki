@@ -72,6 +72,10 @@ However, when providing the items dynamically, you have to set the options @:con
 
 This would set the class and id of the container of the primary navigation items.
 
+h3. Showing all items
+
+When making a drop down menu, and you want to render all these items all the time, pass <code>:expand_all => true</code> to the <code>render_navigation</code> method.
+
 h3. Mixing static and dynamic content
 
 If you would like to mix static and dynamic menu content, you have to provide ALL the items dynamically and mix the static content into the items yourself.
