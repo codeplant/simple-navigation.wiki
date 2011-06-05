@@ -13,9 +13,9 @@ h2. Table of contents
 * [[About]] - what is it and how does it work?
 * [[Installation]] - how to install the gem in your rails app
 * [[Configuration]] - how to configure your navigation and determine the active navigation item
-* [[Dynamic Navigation Items]] - how the provide the navigation items dynamically
 * [[Rendering]] - how to render your navigation in the views
 * [[Styling]] - how to style your navigation
+* [[Dynamic Navigation Items]] - how the provide the navigation items dynamically
 * [[Demonstration]] - a live demonstration of simple-navigation
 * [[FAQ]] - frequently asked questions
 * [[Help]] - how to get help
