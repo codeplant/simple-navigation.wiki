@@ -26,7 +26,7 @@ In addition to these html attributes, you can set the following special options:
   * :if - Specifies a proc to call to determine if the item should be rendered (e.g. :if => Proc.new { current_user.admin? }). The proc should evaluate to a true or false value and is evaluated in the context of the view. See 'Conditional Navigation Items' below for examples.
   * :unless - you get the point...
   * :method - Specifies the http-method for the generated link - default is :get.
-  * :highlights_on - if autohighlighting is turned off and/or you want to explicitly specify when the item should be highlighted, you can set a regexp which is matched against the current URI. See 'Highlighting the active Navigation Item' below for details.
+  * :highlights_on - if autohighlighting is turned off and/or you want to explicitly specify when the item should be highlighted, you can set a regexp which is matched against the current URI or supply your own conditions as a proc. See 'Highlighting the active Navigation Item' below for details.
 
 If you want to define a sub navigation for a primary item you can specify a block for that item, e.g.
 
@@ -86,6 +86,7 @@ Once you have defined your navigation you may ask yourself how to mark a specifi
 
 * *Automatic highlighting* - Since version 2 there is a feature called 'auto highlighting' which is turned on by default. With auto highlighting turned on the url that has been defined for the navigation item (in the config file) is matched against the current request's url. If there is a match, the item is marked as selected.
 * *Explicit highlighting of an item using regular expressions* - In the config file you can add a regexp to an item that is matched against the current_url to see if the item should be highlighted.
+* *Explicit highlighting of an item using a proc* - In the config file you can supply your own proc to determine whether an item should be highlighted.
 * *Sub navigation is selected* - If you have more than one level of navigation and a sub navigation of an item is selected, that item (i.e. the parent) also gets marked as selected.
 
 
@@ -141,3 +142,39 @@ The specified regexp is matched against the current URI (which is /books for the
 
 This feature is also useful to highlight URLs with params, e.g. /book/5 or /books?show_page=3 etc.
 
+
+h3. Explicitly Highlighting an Item using Procs (as of version 3.3.4)
+
+For even more control than using a regular expression, you can supply a proc as for the __:highlights_on__ option:
+
+<pre><code>primary.item :books, 'Books', books_path, :highlights_on => lambda { @my_instance_variable.my_method? } do |books|
+...
+end
+</code></pre>
+
+This can be used to cope with any case where you want full control over the highlighting.  If the specified lambda or proc returns a truthy value, the item is highlighted; if the return value is falsey, the item will not be highlighted.
+
+Under Rails, a possible pattern is to include navigation helper methods in your @application_helper.rb@ (or perhaps a module in @/lib@) to isolate the generation of complex lambda or proc objects from the @navigation.rb@ file itself.
+
+For example, in @application_helper.rb@:
+
+<pre><code>CREATE_ACTIONS = ['new','create']
+def create_action_matcher(controller,&additional_condition)
+  action_matcher(controller,CREATE_ACTIONS,&additional_condition)
+end
+
+def action_matcher(controller,action,&additional_condition)
+  controllers = Array(controller)
+  actions = Array(action)
+  lambda do 
+   controllers.include?(controller_name) && 
+     actions.include?(action_name) && 
+     ( additional_condition.nil? ? true : additional_condition.call )
+  end
+end
+</code></pre>
+
+Then, in your @navigation.rb@ you can use syntax like:
+
+<pre><code>primary.item :new_book, 'Create new book', new_book_path, :highlights_on => create_action_matcher('books')
+</code></pre>
