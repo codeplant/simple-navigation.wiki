@@ -185,5 +185,3 @@ If you supply the symbol __:subpath__ for the __:highlights_on__ option, all sub
 
 For example: use this option if you want the "users" menu item highlighted when using routes like "users/1", "users/new" etc.
 
-
-For even more control than using a regular expression, you can supply a proc as for the __:highlights_on__ option:
