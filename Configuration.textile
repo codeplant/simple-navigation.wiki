@@ -178,3 +178,12 @@ Then, in your @navigation.rb@ you can use syntax like:
 
 <pre><code>primary.item :new_book, 'Create new book', new_book_path, :highlights_on => create_action_matcher('books')
 </code></pre>
+
+h3. Automatically Highlighting an Item when using RESTful subpaths (as of version 3.4.0)
+
+If you supply the symbol __:subpath__ for the __:highlights_on__ option, all subpaths under the path specified for the item will cause the item to be highlighted.
+
+For example: use this option if you want the "users" menu item highlighted when using routes like "users/1", "users/new" etc.
+
+
+For even more control than using a regular expression, you can supply a proc as for the __:highlights_on__ option:
