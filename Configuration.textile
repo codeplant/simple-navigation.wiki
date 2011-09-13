@@ -138,7 +138,7 @@ If you're having troubles with auto highlighting or you just want to have a more
 end
 </code></pre>
 
-The specified regexp is matched against the current URI (which is /books for the example's books_path). Please note that this feature is very powerful, but you have to define your regexp quite carefully. The regexp of the example above - /\/books/ - matches /books, /books/fiction, /books/drama as well as /store/books/fiction. If you only want a match for /books, you would have to change the regexp to /^\/books$/. If you want a match if the URL *doesn't* contain the string "books", the regexp should be /^(?!books)/. 
+The specified regexp is matched against the current URI (which is /books for the example's books_path). Please note that this feature is very powerful, but you have to define your regexp quite carefully. The regexp of the example above - /\/books/ - matches /books, /books/fiction, /books/drama as well as /store/books/fiction. If you only want a match for /books, you would have to change the regexp to /^\/books$/. 
 
 This feature is also useful to highlight URLs with params, e.g. /book/5 or /books?show_page=3 etc.
 
