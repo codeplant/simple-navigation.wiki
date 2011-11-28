@@ -1,4 +1,0 @@
-Here are some ideas on what features to implement next:
-
-* add more renderers
-* enhance support and documentation for dynamically generated navigation items (coming from a db)
