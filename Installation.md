@@ -20,6 +20,8 @@ and run
 
 @bundle install@
 
+Be sure not to confuse this with the "simple_navigation" gem of a similar name.
+
 h2. Sinatra or Padrino
 
 Please use the [[sinatra-simple-navigation gem|http://github.com/andi/sinatra-simple-navigation]]. This is a wrapper gem which simplifies the integration of simple-navigation into your sinatra and padrino apps.
