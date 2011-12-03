@@ -14,25 +14,25 @@
 * "Can I just render the name of the currently active navigation item?":#q14
 * "I would like to use Twitter Bootstrap - how should I approach this?":#q15
 
-h3(#q1). The method 'render_navigation' is undefined when rendering the view. How can I fix this?
+h3. <a name="wiki-q1"></a> The method 'render_navigation' is undefined when rendering the view. How can I fix this?
 
 If you get an error like @undefined local variable or method `render_navigation' for #<ActionView::Base:0x506d080>@ when rendering the view, please make sure that you have added the simple-navigation gem as a dependency.  Under Rails 2.3.x, place a @config.gem@ statement in your environment.rb file.  Under Rails 3.x, add an entry to your @Gemfile@. You will also need to restart your rails server after installing the gem.
 
 <hr/>
 
-h3(#q2). Only a part of my configured navigation gets rendered, the rest is just missing. What could be the problem?
+h3. <a name="wiki-q2"></a> Only a part of my configured navigation gets rendered, the rest is just missing. What could be the problem?
 
 Some of the earlier 2.x.x versions ignore errors that occur in the navigation config file. In case of an error the evaluation of the file just stops silently. This has been fixed in version 2.2.3, so errors are propagated correctly again. Please upgrade to the newest version to fix the problem.
 
 <hr/>
 
-h3(#q3). Can I provide the navigation items dynamically (e.g. from database) instead of using a config file?
+h3. <a name="wiki-q3"></a> Can I provide the navigation items dynamically (e.g. from database) instead of using a config file?
 
 Yes you can. Please refer to "http://github.com/andi/simple-navigation/wiki/Dynamic-Navigation-Items":http://github.com/andi/simple-navigation/wiki/Dynamic-Navigation-Items for more details.
 
 <hr/>
 
-h3(#q4). Can I add a 'class' or 'id' attribute to the generated ul-elements (when rendering the content as list)?
+h3. <a name="wiki-q4"></a> Can I add a 'class' or 'id' attribute to the generated ul-elements (when rendering the content as list)?
 
 You can set the class or id of the ul-element in the config file (for any level you like):
 
@@ -51,7 +51,7 @@ end
 
 <hr/>
 
-h3(#q5). Can I add a 'class' or 'id' attribute to the generated li-elements (when rendering the content as list)?
+h3. <a name="wiki-q5"></a> Can I add a 'class' or 'id' attribute to the generated li-elements (when rendering the content as list)?
 
 Yes. Just add an :id or :class option to the item definition:
 
@@ -64,7 +64,7 @@ end
 
 <hr/>
 
-h3(#q6). Can I add a custom attribute to the generated li-elements (when rendering the content as list)?
+h3. <a name="wiki-q6"></a> Can I add a custom attribute to the generated li-elements (when rendering the content as list)?
 
 Yes. Like specifying an id or class for you li-elements, just add your custom attribute as an option to the item definition. It will be added to the li-element as a custom attribute:
 
@@ -77,7 +77,7 @@ end
 
 <hr/>
 
-h3(#q7). Can I add a 'class' or 'id' attribute to the generated a-elements (the links itself)?
+h3. <a name="wiki-q7"></a> Can I add a 'class' or 'id' attribute to the generated a-elements (the links itself)?
 
 Yes, this is possible as of version 3.0.0. In the options of an item, you can add a :link key with the options for the link, e.g.
 
@@ -92,7 +92,7 @@ The link options will be added as attributes to the generated a-tag. Using this 
 
 <hr/>
 
-h3(#q8). Is it possible to place the navigation-config file in a location other than config/ ?
+h3. <a name="wiki-q8"></a> Is it possible to place the navigation-config file in a location other than config/ ?
 
 Yes. For example, if you would like to have your navigation config file in config/navigations/navigation.rb you can do this by adding an initializer to your app, let's say:
 
@@ -106,7 +106,7 @@ Important note for Rails3 users: don't put the navigation files anywhere inside 
 
 <hr/>
 
-h3(#q9). Two items are selected at the same time. What am I doing wrong?
+h3. <a name="wiki-q9"></a> Two items are selected at the same time. What am I doing wrong?
 
 This could have several reasons:
 
@@ -125,7 +125,7 @@ If you're relying on automatic highlighting based on the navigation item's URLs,
 
 <hr/>
 
-h3(#q10). Can I have more than one navigation-config file for a single rails app?
+h3. <a name="wiki-q10"></a> Can I have more than one navigation-config file for a single rails app?
 
 If you have more than one primary navigation in your application (i.e. multiple navigation contexts), you can provide a configuration-file for each of the contexts and specify the context for which you would like to render the navigation in your view. Let's say you have a main navigation in your app and in addition to that you have another navigation in the admin-section of your site (which possibly uses another layout). You configure your main navigation in the file @config/main_navigation.rb@ and you have another configuration file for the admin navigation in @config/admin_navigation.rb@. To render the main navigation in the view you call:
 
@@ -139,7 +139,7 @@ If you do not specify a context, the plugin loads and evaluates the default conf
 
 <hr/>
 
-h3(#q11). Can I conditionally render links to model edits only when a record is shown?
+h3. <a name="wiki-q11"></a> Can I conditionally render links to model edits only when a record is shown?
 
 Yes. Wrap your items in conditional logic where you check if the model is nil and if the model.id is nil (new record), e.g.
 
@@ -150,7 +150,7 @@ end
 
 <hr/>
 
-h3(#q12). The :if parameter doesn't stop my url_helpers from firing which raises an exception. How can I fix this?
+h3. <a name="wiki-q12"></a> The :if parameter doesn't stop my url_helpers from firing which raises an exception. How can I fix this?
 
 In the navigation config file, if you are using an url_helper to generate the URL to a resource which should only be evaluated in certain circumstances, you usually add an :if option to the item's definition, e.g.
 
@@ -162,7 +162,7 @@ So the url should only be evaluated if the user is logged in (and a current_user
 
 <hr/>
 
-h3(#q13). I used the controller methods 'navigation' and 'current_navigation' to explicitly set the current navigation. What happened to them in version 3.x?
+h3. <a name="wiki-q13"></a> I used the controller methods 'navigation' and 'current_navigation' to explicitly set the current navigation. What happened to them in version 3.x?
 
 The controller methods @navigation@ and @current_navigation@ have been removed from version 3.0 in favor of the new option :highlights_on. If you are absolutely dependent on these methods you can use them, but you have to require them explicitly:
 
@@ -172,11 +172,11 @@ In your rails app, add an initializer @config/initializers/simple_navigation.rb@
 
 <hr/>
 
-h3(#q14). Can I just render the name of the currently active navigation item?
+h3. <a name="wiki-q14"></a> Can I just render the name of the currently active navigation item?
 
 Yes. Use the helper method @active_navigation_item_name@ in your views. See [[Active Navigation Item Name]] for more details.
 
-h3(#q15). I would like to use Twitter Bootstrap - how should I approach this?
+h3. <a name="wiki-q15"></a> I would like to use Twitter Bootstrap - how should I approach this?
 
 Two approaches have been suggested.  The first is to write a custom renderer for breadcrumbs (thanks @JeanMertz):
 
