@@ -21,3 +21,4 @@ This is a list of public websites that are using simple-navigation. Please edit 
 * "http://joinstack.com":http://joinstack.com
 * "http://www.inexfinance.com":http://www.inexfinance.com
 * "http://www.stefanhuska.sk":http://www.stefanhuska.sk
+* "http://www.windermere.com":http://www.windermere.com
