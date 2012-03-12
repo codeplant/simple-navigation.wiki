@@ -1,12 +1,8 @@
 See "#72":https://github.com/andi/simple-navigation/issues/72 for more discussion on this topic.
 
-h2. Breadcrumbs
+h2. Breadcrumbs custom renderer (from @JeanMertz)
 
-Two approaches have been suggested.
-
-h3. Custom renderer
-
-The first is to write a custom renderer for breadcrumbs (thanks @JeanMertz):
+A custom renderer for breadcrumbs:
 
 ```ruby
 class BootstrapBreadcrumbs < SimpleNavigation::Renderer::Base
@@ -37,9 +33,9 @@ class BootstrapBreadcrumbs < SimpleNavigation::Renderer::Base
 end
 ```
 
-h3. The jQuery approach (from @hmasing)
+h2. The jQuery approach (from @hmasing)
 
-The second approach is to let jQuery do the work:
+Another approach is to let jQuery do the work.  After rendering the navigation using the List renderer, use the following JavaScript:
 
 ```javascript
   /* ==========================================================
@@ -58,9 +54,9 @@ The second approach is to let jQuery do the work:
   $('ul.tabs').attr('data-tabs','tabs');
 ```
 
-h3. jQuery + CoffeeScript approach (from @weblee)
+h2. jQuery + CoffeeScript approach (from @weblee)
 
-If you would like jQuery to do the navigation menu you can do. (im using coffeescript)
+Using jQuery to generate a navigation menu (using CoffeeScript), again after rendering using the List renderer:
 
 ```javascript
   $('#navigation ul li ul').addClass('dropdown-menu')
@@ -74,4 +70,4 @@ If you would like jQuery to do the navigation menu you can do. (im using coffees
 
 h2. Topbar navigation
 
-See "this gist of a custom renderer":https://gist.github.com/1550309.
+See this gist of a custom renderer. "BootstrapTopbarList for simple-navigation and Twitter Bootstrap integration", https://gist.github.com/1550309.
