@@ -48,14 +48,28 @@ The second approach is to let jQuery do the work (thanks @hmasing):
   $('#navigation_tabs ul').first().addClass('tabs');
   $('#navigation_tabs ul li ul').addClass('dropdown-menu');
   $('#navigation_tabs ul li ul').parent().addClass('dropdown');
-  $('li.dropdown a').first().addClass('dropdown-toggle');
-
+  $('#navigation_tabs ul li.dropdown').children('a').addClass('dropdown-toggle');
+  
   /* Remove the active class from sublist items - the styles don't accomodate it */
   $('ul.tabs ul.dropdown-menu li.active').removeClass('active');
-
+  
   /* Add the classes to trigger the bootstrap JS behavior */
   $('#navigation_tabs ul li ul').parent().attr('data-dropdown','dropdown');
   $('ul.tabs').attr('data-tabs','tabs');
+```
+
+h3. jQuery + CoffeeScript approach (from @weblee)
+
+If you would like jQuery to do the navigation menu you can do. (im using coffeescript)
+
+```javascript
+  $('#navigation ul li ul').addClass('dropdown-menu')
+  $('#navigation ul li ul').parent().addClass('dropdown')
+  $('#navigation ul li.dropdown').children('a').addClass('dropdown-toggle')
+  $('#navigation ul li.dropdown').children('a').html (index, text) =>
+    return text + '<b class="caret"></b>' 
+  $('#navigation ul li ul').prev().attr('data-toggle','dropdown')
+  $('#navigation ul li ul').children('li').removeClass('active')
 ```
 
 h2. Topbar navigation
