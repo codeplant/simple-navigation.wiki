@@ -37,9 +37,9 @@ class BootstrapBreadcrumbs < SimpleNavigation::Renderer::Base
 end
 ```
 
-h3. The jQuery approach
+h3. The jQuery approach (from @hmasing)
 
-The second approach is to let jQuery do the work (thanks @hmasing):
+The second approach is to let jQuery do the work:
 
 ```javascript
   /* ==========================================================
