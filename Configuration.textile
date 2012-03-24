@@ -18,7 +18,7 @@ end
 This creates a primary navigation with three items (for an online store which sells books, music and dvds). For each item, you define 
 * a __key__ (used for identifying the active navigation item in the controllers)
 * a __name__ (string or a call to your I18n framework)
-* the __url__ that the item points to (you can use url_for, restful routes helper, named route helpers or any url as string)
+* the __url__ that the item points to (you can use url_for, restful routes helper, named route helpers or any url as string).  As of **v3.6.0** __url__ is optional - items which do not have a URL are not rendered with a link and may be used for headings, separators, extra information, etc.
 * __options__ - can be used to specify attributes that will be included in the rendered navigation item (e.g. id, class etc.). 
 
 In addition to these html attributes, you can set the following special options:
