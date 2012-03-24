@@ -14,6 +14,7 @@ You can pass the following options to **render_navigation** when using the Html 
 * **:expand_all** - Set :expand_all => true to render your navigation as a fully expanded tree. This is useful for javascript style menus like Superfish. **Defaults to false**.
 * **:skip_if_empty** - Set this option to true if you are rendering a specific level and you don't want the renderer to output an empty ul tag if there are no navigation items for that level.
 * **:context** - specifies the context for which you would render the navigation. Defaults to :default which loads the default navigation.rb (i.e. config/navigation.rb).  If you specify a context then the plugin tries to load the configuration file for that context, e.g. if you call <tt>render_navigation(:context => :admin)</tt> the file config/admin_navigation.rb will be loaded and used for rendering the navigation.  This is very useful for allowing multiple completely separate menus within a single application.
+* **:ordered** - if **true** specifies that the list should be rendered with a **&lt;ol&gt;** element rather than the usual **&lt;ul&gt;** element. **Defaults to false**. (from 3.8.0+)
 
 The following examples show how to use **render_navigation** to render your navigation as Html list.
 
