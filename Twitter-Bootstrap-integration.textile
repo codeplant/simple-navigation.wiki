@@ -71,3 +71,5 @@ Using jQuery to generate a navigation menu (using CoffeeScript), again after ren
 h2. Topbar navigation
 
 See this gist of a custom renderer. "BootstrapTopbarList for simple-navigation and Twitter Bootstrap integration", https://gist.github.com/1550309.
+
+Alternatively, add "simple-navigation-bootstrap":https://github.com/pdf/simple-navigation-bootstrap to your gemfile and set the renderer to :bootstrap
