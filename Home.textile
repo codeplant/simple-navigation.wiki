@@ -6,8 +6,6 @@ To see the gem/plugin in action please visit the "online demo":http://simple-nav
 
 *Update:* Version 3.0.0 has been released. Check out [[What's new in version 3.0.0]] for details.
 
-By the way: I'm currently available for hire. "Send me a message":http://github.com/inbox/new/andi if you're interested.
-
 h2. Table of contents
 
 * [[About]] - what is it and how does it work?
