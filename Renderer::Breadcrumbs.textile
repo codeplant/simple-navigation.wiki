@@ -22,6 +22,7 @@ You can pass the following options to **render_navigation** when using the bread
 * **:renderer** - set to :breadcrumbs to use the breadcrumbs renderer
 * **:join_with** - to specify the character or string which should be used to join your breadcrumbs. **Defaults to a space**. If you change this option, do not forget to also specify the whitespace around your join character, e.g. :join_with => " &amp;gt; ". It's safer to use escaped html characters when using special characters. You could even consider to escape the whitespace (:join_with => "&amp;nbsp;&amp;gt;&amp;nbsp;").
 * **:static_leaf** - set to **true** to specify that the deepest item within the current navigation hierarchy should be rendered as static text rather than as a link. **Defaults to false**. (Available from **v3.7.0**.)
+* **:prefix** - Use prefix to render text or html before the breadcrumbs itself. Prefix will not be rendered if there are not breadcrumbs. 
 
 For the example above the call:
 
