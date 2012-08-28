@@ -16,7 +16,7 @@ To use this renderer call
 
 You can pass the following options to **render_navigation** when using the links renderer:
 * **:renderer** - set to :links to use the links renderer
-* **:join_with** – to specify the character or string which should be used to join your links. The preferred way to visually separate your links it using CSS. Only use :join_with if you want a special character for separation. If you change this option, do not forget to also specify the whitespace around your join character, e.g. :join_with => " &#124; ". It’s safer to use escaped html characters when using special characters. You could even consider to escape the whitespace (:join_with => “&amp;nbsp;&amp;#124;&amp;nbsp;”).
+* **:join_with** – to specify the character or string which should be used to join your links. The preferred way to visually separate your links is using CSS. Only use :join_with if you want a special character for separation. If you change this option, do not forget to also specify the whitespace around your join character, e.g. :join_with => " &#124; ". It’s safer to use escaped html characters when using special characters. You could even consider to escape the whitespace (:join_with => “&amp;nbsp;&amp;#124;&amp;nbsp;”).
 
 *Please be aware that the links renderer does NOT render nested navigation*. It only renders one level at a time. I.e. to render all the levels, you have to render them separately:
 
