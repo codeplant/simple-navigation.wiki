@@ -26,7 +26,7 @@ h2. Ad-hoc menus
 
 Simple-navigation allows you to provide the navigation items dynamically in the @render_navigation@ call, i.e. in your view call. There are two ways to do this:
 
-h3. Passing a block to render_navigation (cleaner and preferred way)
+h3. Passing a block to render_navigation (cleaner and preferred way) (as of version 3.9.0)
 
 ```ruby
 # in your view
