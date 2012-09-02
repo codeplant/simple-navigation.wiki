@@ -28,7 +28,7 @@ Simple-navigation allows you to provide the navigation items dynamically in the 
 
 h3. Passing a block to render_navigation (cleaner and preferred way)
 
-````ruby
+```ruby
 # in your view
 render_navigation do |primary|
   primary.item ...
@@ -36,13 +36,13 @@ render_navigation do |primary|
     subnav.item ...
   end
 end
-````
+```
 
 The object that is yielded to the block is the same as in the config file, i.e. the syntax is the same as in the config file. Using this approach it is quite easy to dynamically generate your navigations, e.g. loading pages out of the database and generating the menu dynamically for those pages. 
 
 If you don't want the code to create your items in the view, you could also create a helper method that returns a block:
 
-````ruby
+```ruby
 # in navigation_helper.rb
 def my_menu_items
   Proc.new do |primary|
@@ -52,7 +52,7 @@ end
 
 # in your view
 render_navigation &my_menu_items
-````
+```
 
 h3. Passing the items as an array of hashes
 
