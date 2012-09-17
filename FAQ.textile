@@ -16,7 +16,7 @@
 
 h3. <a name="wiki-q1"></a> The method 'render_navigation' is undefined when rendering the view. How can I fix this?
 
-If you get an error like @undefined local variable or method `render_navigation' for #<ActionView::Base:0x506d080>@ when rendering the view, please make sure that you have added the simple-navigation gem as a dependency.  Under Rails 2.3.x, place a @config.gem@ statement in your environment.rb file.  Under Rails 3.x, add an entry to your @Gemfile@. You will also need to restart your rails server after installing the gem.
+If you get an error like @undefined local variable or method `render_navigation' for #<ActionView::Base:0x506d080>@ when rendering the view, please make sure that you have added the simple-navigation gem as a dependency.  Under Rails 2.3.x, place a @config.gem@ statement in your @environment.rb@ file.  Under Rails 3.x, add an entry to your @Gemfile@. You will also need to restart your rails server after installing the gem.
 
 <hr/>
 
@@ -36,7 +36,8 @@ h3. <a name="wiki-q4"></a> Can I add a 'class' or 'id' attribute to the generate
 
 You can set the class or id of the ul-element in the config file (for any level you like):
 
-<pre><code>SimpleNavigation::Configuration.run do |navigation|
+```ruby
+SimpleNavigation::Configuration.run do |navigation|
   navigation.items do |primary|
     primary.dom_id = 'my_id'
     primary.dom_class = 'my_class'
@@ -47,20 +48,21 @@ You can set the class or id of the ul-element in the config file (for any level 
     end
   end
 end
-</code></pre>
+```
 
 <hr/>
 
 h3. <a name="wiki-q5"></a> Can I add a 'class' or 'id' attribute to the generated li-elements (when rendering the content as list)?
 
-Yes. Just add an :id or :class option to the item definition:
+Yes. Just add an @:id@ or @:class@ option to the item definition:
 
-<pre><code>SimpleNavigation::Configuration.run do |navigation|
+```ruby
+SimpleNavigation::Configuration.run do |navigation|
   navigation.items do |primary|
     primary.item :my_primary_item, 'Home', home_path, :class => 'my_class', :id => 'my_id'
   end
 end
-</code></pre>
+```
 
 <hr/>
 
@@ -68,25 +70,27 @@ h3. <a name="wiki-q6"></a> Can I add a custom attribute to the generated li-elem
 
 Yes. Like specifying an id or class for you li-elements, just add your custom attribute as an option to the item definition. It will be added to the li-element as a custom attribute:
 
-<pre><code>SimpleNavigation::Configuration.run do |navigation|
+```ruby
+SimpleNavigation::Configuration.run do |navigation|
   navigation.items do |primary|
     primary.item :my_primary_item, 'Home', home_path, :my_attribute => 'value'
   end
 end
-</code></pre>
+```
 
 <hr/>
 
 h3. <a name="wiki-q7"></a> Can I add a 'class' or 'id' attribute to the generated a-elements (the links itself)?
 
-Yes, this is possible as of version 3.0.0. In the options of an item, you can add a :link key with the options for the link, e.g.
+Yes, this is possible as of version 3.0.0. In the options of an item, you can add a @:link key@ with the options for the link, e.g.
 
-<pre><code>SimpleNavigation::Configuration.run do |navigation|
+```ruby
+SimpleNavigation::Configuration.run do |navigation|
   navigation.items do |primary|
     primary.item :my_primary_item, 'Home', home_path, :class => 'li_class', :link => {:class => 'link_class', :title => 'my_title'}
   end
 end
-</code></pre>
+```
 
 The link options will be added as attributes to the generated a-tag. Using this option for the links or breadcrumbs renderer has no effect since all the options are applied to the a-tag anyways.
 
@@ -94,15 +98,13 @@ The link options will be added as attributes to the generated a-tag. Using this 
 
 h3. <a name="wiki-q8"></a> Is it possible to place the navigation-config file in a location other than config/ ?
 
-Yes. For example, if you would like to have your navigation config file in config/navigations/navigation.rb you can do this by adding an initializer to your app, let's say:
+Yes. For example, if you would like to have your navigation config file in @config/navigations/navigation.rb@ you can do this by adding an initializer to your app, let's say @config/initializers/simple_navigation.rb@, where you put the line:
 
-@config/initializers/simple_navigation.rb@
+```ruby
+SimpleNavigation.config_file_path = File.join(Rails.root, 'config', 'navigations')
+```
 
-where you put the line:
-
-@SimpleNavigation.config_file_path = File.join(Rails.root, 'config', 'navigations')@
-
-Important note for Rails3 users: don't put the navigation files anywhere inside the app folder (they will get autoloaded by rails - you would not want that)
+Important note for Rails 3 users: don't put the navigation files anywhere inside the app folder (they will get autoloaded by rails - you would not want that)
 
 <hr/>
 
@@ -112,14 +114,15 @@ This could have several reasons:
 
 If you are using explicit highlighting in the controller, please make sure call @current_navigation@ BEFORE any render call:
 
-<pre><code>class YourController < ApplicationController
+```ruby
+class YourController < ApplicationController
 
 def your_action
   ...
   current_navigation :home
   render :template => 'home'
 end
-</code></pre>
+```
 
 If you're relying on automatic highlighting based on the navigation item's URLs, could it be that two items share the same URL?
 
@@ -129,13 +132,17 @@ h3. <a name="wiki-q10"></a> Can I have more than one navigation-config file for 
 
 If you have more than one primary navigation in your application (i.e. multiple navigation contexts), you can provide a configuration-file for each of the contexts and specify the context for which you would like to render the navigation in your view. Let's say you have a main navigation in your app and in addition to that you have another navigation in the admin-section of your site (which possibly uses another layout). You configure your main navigation in the file @config/main_navigation.rb@ and you have another configuration file for the admin navigation in @config/admin_navigation.rb@. To render the main navigation in the view you call:
 
-<pre><code>render_navigation(:context => :main)</code></pre>
+```ruby
+render_navigation(:context => :main)
+```
 
 To render the admin-navigation simply call:
 
-<pre><code>render_navigation(:context => :admin)</code></pre>
+```ruby
+render_navigation(:context => :admin)
+```
 
-If you do not specify a context, the plugin loads and evaluates the default config file (config/navigation.rb).
+If you do not specify a context, the plugin loads and evaluates the default config file (@config/navigation.rb@).
 
 <hr/>
 
@@ -143,22 +150,27 @@ h3. <a name="wiki-q11"></a> Can I conditionally render links to model edits only
 
 Yes. Wrap your items in conditional logic where you check if the model is nil and if the model.id is nil (new record), e.g.
 
-<pre><code>if !@model.nil? and !@model.new_record?
+```ruby
+if !@model.nil? and !@model.new_record?
   p.item :edit_model, "Edit #{@model}", edit_person_path( @model )
 end
-</code></pre>
+```
 
 <hr/>
 
-h3. <a name="wiki-q12"></a> The :if parameter doesn't stop my url_helpers from firing which raises an exception. How can I fix this?
+h3. <a name="wiki-q12"></a> The @:if@ parameter doesn't stop my url_helpers from firing which raises an exception. How can I fix this?
 
-In the navigation config file, if you are using an url_helper to generate the URL to a resource which should only be evaluated in certain circumstances, you usually add an :if option to the item's definition, e.g.
+In the navigation config file, if you are using an url_helper to generate the URL to a resource which should only be evaluated in certain circumstances, you usually add an @:if@ option to the item's definition, e.g.
 
-<pre><code>primary.item :account, 'Account', account_path(@current_user), :if => Proc.new {logged_in?}</code></pre>
+```ruby
+primary.item :account, 'Account', account_path(@current_user), :if => Proc.new {logged_in?}
+```
 
-So the url should only be evaluated if the user is logged in (and a current_user instance variable is present). The problem is that the url_helper @account_path@ fires as soon the config file is evaluated and before the :if param has been taken into consideration. To make this work you have to wrap your url_helper in a Proc as well, i.e.
+So the url should only be evaluated if the user is logged in (and a current_user instance variable is present). The problem is that the url_helper @account_path@ fires as soon the config file is evaluated and before the @:if@ param has been taken into consideration. To make this work you have to wrap your url_helper in a Proc as well, i.e.
 
-<pre><code>primary.item :account, 'Account', Proc.new {account_path(@current_user)}, :if => Proc.new {logged_in?}</code></pre>
+```ruby
+primary.item :account, 'Account', Proc.new {account_path(@current_user)}, :if => Proc.new {logged_in?}
+```
 
 <hr/>
 
@@ -168,7 +180,9 @@ The controller methods @navigation@ and @current_navigation@ have been removed f
 
 In your rails app, add an initializer @config/initializers/simple_navigation.rb@ with the following content:
 
-@require 'simple_navigation/rails_controller_methods'@ 
+```ruby
+require 'simple_navigation/rails_controller_methods'
+```
 
 <hr/>
 
