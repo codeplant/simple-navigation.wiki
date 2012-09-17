@@ -6,14 +6,15 @@ By default your navigation is configured in the file config/navigation.rb. To ge
 
 In the config/navigation.rb file you define your navigation items as illustrated in the following example:
 
-<pre><code>SimpleNavigation::Configuration.run do |navigation|  
+```ruby
+SimpleNavigation::Configuration.run do |navigation|  
   navigation.items do |primary|
     primary.item :books, 'Books', books_path
     primary.item :music, 'Music', musics_path
     primary.item :dvds, 'Dvds', dvds_path
   end
 end
-</code></pre>
+```
 
 This creates a primary navigation with three items (for an online store which sells books, music and dvds). For each item, you define 
 * a __key__ (used for identifying the active navigation item in the controllers)
@@ -23,31 +24,33 @@ This creates a primary navigation with three items (for an online store which se
 
 In addition to these html attributes, you can set the following special options:
 
-  * :if - Specifies a proc to call to determine if the item should be rendered (e.g. :if => Proc.new { current_user.admin? }). The proc should evaluate to a true or false value and is evaluated in the context of the view. See 'Conditional Navigation Items' below for examples.
-  * :unless - you get the point...
-  * :method - Specifies the http-method for the generated link - default is :get.
-  * :highlights_on - if autohighlighting is turned off and/or you want to explicitly specify when the item should be highlighted, you can set a regexp which is matched against the current URI or supply your own conditions as a proc. See 'Highlighting the active Navigation Item' below for details.
+  * @:if@ - Specifies a proc to call to determine if the item should be rendered (e.g. @:if => Proc.new { current_user.admin? }@). The proc should evaluate to a true or false value and is evaluated in the context of the view. See 'Conditional Navigation Items' below for examples.
+  * @:unless@ - you get the point...
+  * @:method@ - Specifies the http-method for the generated link - default is :get.
+  * @:highlights_on@ - if autohighlighting is turned off and/or you want to explicitly specify when the item should be highlighted, you can set a regexp which is matched against the current URI or supply your own conditions as a proc. See 'Highlighting the active Navigation Item' below for details.
 
 If you want to define a sub navigation for a primary item you can specify a block for that item, e.g.
 
-<pre><code>primary.item :books, 'Books', books_path do |books|
+```ruby
+primary.item :books, 'Books', books_path do |books|
   books.item :fiction, 'Fiction', fiction_books_path
   books.item :history, 'History', history_books_path
   books.item :sports, 'Sports', sports_books_path
 end
-</code></pre>
+```
 
 which defines three sub navigation items for 'Books'.
 
 You can nest as many sub navigations as you like, i.e. if you would like to add a sub navigation for 'History', simply add another block to that item:
 
-<pre><code>...
+```ruby
+...
 books.item :history, 'History', history_books_path do |history|
   history.item :ancient, 'Ancient', ancient_books_path
   history.item :modern, 'Modern', modern_books_path
 end
 ...
-</code></pre>
+```
 
 h4. Availability of Helpers inside the Config File
 
@@ -55,24 +58,27 @@ The config file is evaluated in the context of the view that renders the navigat
 
 h4. Conditional Navigation Items
 
-If you want a navigation item to appear only if certain conditions apply (e.g. only showing an item linking to the admin-zone if the user is admin), you can use :if or :unless options specifying a proc (or lambda) that contains your condition:
+If you want a navigation item to appear only if certain conditions apply (e.g. only showing an item linking to the admin-zone if the user is admin), you can use @:if@ or @:unless@ options specifying a proc (or lambda) that contains your condition:
 
-<pre><code>primary.item :admin, 'Admin', admin_path, :if => Proc.new { current_user.admin? }
-</code></pre>
+```ruby
+primary.item :admin, 'Admin', admin_path, :if => Proc.new { current_user.admin? }
+```
 
 or if you want to show an item only if a user is logged in:
 
-<pre><code>primary.item :account, 'Account', account_path(@user), :unless => Proc.new { logged_in? }
-</code></pre>
+```ruby
+primary.item :account, 'Account', account_path(@user), :unless => Proc.new { logged_in? }
+```
 
 The procs you specify are - as stated above - evaluated in the context of the views, thus you can use all the methods and vars in your proc that are available in the views.
 
 h4. Restful delete links
 
-If you need a navigation item that performs a destroy action (restfully spoken), you can specify :method => :delete as an option for your navigation item:
+If you need a navigation item that performs a destroy action (restfully spoken), you can specify @:method => :delete@ as an option for your navigation item:
 
-<pre><code>primary.item :logout, 'logout', session_path, :method => :delete, :if => Proc.new { logged_in? }
-</code></pre>
+```ruby
+primary.item :logout, 'logout', session_path, :method => :delete, :if => Proc.new { logged_in? }
+```
 
 For further information on the config/navigation.rb file (more options etc...) check the comments in the generated file itself.
 
@@ -101,7 +107,7 @@ This situation might occur for
 * urls with dynamic params, e.g. if you are displaying a paged list with the current offset as param and the highlighted navigation item should be the same for the whole paging process
 * incomplete navigations, e.g. you have defined a top level navigation (e.g. Account) that actually has sub pages (e.g. User Data, Settings) but you don't have a sub navigation that stands for these sub pages. In that case you probably want the top level navigation to be highlighted for all the sub pages, thus auto highlighting cannot help here.
 
-The solution for those kinds of problems is to explicitly highlight an item using the :highlights_on option for an item in the config file (see below).
+The solution for those kinds of problems is to explicitly highlight an item using the @:highlights_on@ option for an item in the config file (see below).
 
 h4. An item should not be auto highlighted but nonetheless is
 
@@ -109,48 +115,52 @@ This situation should rarely occur. If it does you can always disable the automa
 
 To disable it globally for the whole plugin, set
 
-<pre><code>SimpleNavigation::Configuration.run do |navigation|  
+```ruby
+SimpleNavigation::Configuration.run do |navigation|  
   navigation.auto_highlight = false
   navigation.items do |primary|
   ...
   end
 end
-</code></pre>
+```
 
 To turn it off for specific level (e.g. the primary navigation), set
 
-<pre><code>SimpleNavigation::Configuration.run do |navigation|  
+```ruby
+SimpleNavigation::Configuration.run do |navigation|  
   navigation.items do |primary|
     primary.auto_highlight = false
     ...
   end
 end
-</code></pre>
+```
 
 There might be other cases where auto highlighting doesn't work. Please drop me a line if you experience such problems.
 
 h3. Explicitly Highlighting an Item using Regular Expressions (as of version 2.7.0)
 
-If you're having troubles with auto highlighting or you just want to have a more granular control of when to highlight an item you can define a regular expression for an item using the __:highlights_on__ option:
+If you're having troubles with auto highlighting or you just want to have a more granular control of when to highlight an item you can define a regular expression for an item using the @:highlights_on@ option:
 
-<pre><code>primary.item :books, 'Books', books_path, :highlights_on => /\/books/ do |books|
+```ruby
+primary.item :books, 'Books', books_path, :highlights_on => %r(/books) do |books|
 ...
 end
-</code></pre>
+```
 
-The specified regexp is matched against the current URI (which is /books for the example's books_path). Please note that this feature is very powerful, but you have to define your regexp quite carefully. The regexp of the example above - /\/books/ - matches /books, /books/fiction, /books/drama as well as /store/books/fiction. If you only want a match for /books, you would have to change the regexp to /^\/books$/. 
+The specified regexp is matched against the current URI (which is @/books@ for the example's books_path). Please note that this feature is very powerful, but you have to define your regexp quite carefully. The regexp of the example above - @%r(/books)@ - matches @/books@, @/books/fiction@, @/books/drama@ as well as @/store/books/fiction@. If you only want a match for @/books@, you would have to change the regexp to @%r(^/books$)@.
 
-This feature is also useful to highlight URLs with params, e.g. /book/5 or /books?show_page=3 etc.
+This feature is also useful to highlight URLs with params, e.g. @/book/5@ or @/books?show_page=3@ etc.
 
 
 h3. Explicitly Highlighting an Item using Procs (as of version 3.3.4)
 
-For even more control than using a regular expression, you can supply a proc as for the __:highlights_on__ option:
+For even more control than using a regular expression, you can supply a proc as for the @:highlights_on@ option:
 
-<pre><code>primary.item :books, 'Books', books_path, :highlights_on => lambda { @my_instance_variable.my_method? } do |books|
+```ruby
+primary.item :books, 'Books', books_path, :highlights_on => lambda { @my_instance_variable.my_method? } do |books|
 ...
 end
-</code></pre>
+```
 
 This can be used to cope with any case where you want full control over the highlighting.  If the specified lambda or proc returns a truthy value, the item is highlighted; if the return value is falsey, the item will not be highlighted.
 
@@ -158,7 +168,9 @@ Under Rails, a possible pattern is to include navigation helper methods in your 
 
 For example, in @application_helper.rb@:
 
-<pre><code>CREATE_ACTIONS = ['new','create']
+```ruby
+CREATE_ACTIONS = ['new','create']
+
 def create_action_matcher(controller,&additional_condition)
   action_matcher(controller,CREATE_ACTIONS,&additional_condition)
 end
@@ -172,16 +184,16 @@ def action_matcher(controller,action,&additional_condition)
      ( additional_condition.nil? ? true : additional_condition.call )
   end
 end
-</code></pre>
+```
 
 Then, in your @navigation.rb@ you can use syntax like:
 
-<pre><code>primary.item :new_book, 'Create new book', new_book_path, :highlights_on => create_action_matcher('books')
-</code></pre>
+```ruby
+primary.item :new_book, 'Create new book', new_book_path, :highlights_on => create_action_matcher('books')
+```
 
 h3. Automatically Highlighting an Item when using RESTful subpaths (as of version 3.4.0)
 
-If you supply the symbol __:subpath__ for the __:highlights_on__ option, all subpaths under the path specified for the item will cause the item to be highlighted.
+If you supply the symbol @:subpath@ for the @:highlights_on@ option, all subpaths under the path specified for the item will cause the item to be highlighted.
 
-For example: use this option if you want the "users" menu item highlighted when using routes like "users/1", "users/new" etc.
-
+For example: use this option if you want the "users" menu item highlighted when using routes like @users/1@, @users/new@ etc.
