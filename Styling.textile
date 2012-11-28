@@ -1,4 +1,4 @@
-All the @render_... methods@ generate their output using a renderer which can be configured in the @config/navigation.rb@ file. The default renderer (when no specific renderer is defined) renders an Html unordered list. For example, @render_primary_navigation@ for our example would output (with the 'Music' item being active):
+All the @render_... methods@ generate their output using a renderer which can be configured in the @config/navigation.rb@ file. The default renderer (when no specific renderer is defined) renders an Html unordered list. For example, @render_navigation(:level => 1)@ for our example would output (with the 'Music' item being active):
 
 ```html
 <ul>
