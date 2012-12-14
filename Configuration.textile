@@ -4,6 +4,14 @@ By default your navigation is configured in the file config/navigation.rb. To ge
 
 <pre><code>(Rails 3) $ rails generate navigation_config</code></pre>
 
+If you want to use the simple-navigation inside a plugin you have to add the plugin/config path to the SimpleNavigation::config_file_paths.
+
+```ruby
+#pluginame/lib/pluginname/engine.rb
+require 'simple-navigation'
+SimpleNavigation::config_file_paths << File.expand_path("../../config", __FILE__)
+```
+
 In the config/navigation.rb file you define your navigation items as illustrated in the following example:
 
 ```ruby
