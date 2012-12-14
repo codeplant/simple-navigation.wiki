@@ -12,6 +12,14 @@ require 'simple-navigation'
 SimpleNavigation::config_file_paths << File.expand_path("../../config", __FILE__)
 ```
 
+So, the best way to name your config file is create a pluginname_navigation.rb and in the view write as bellow:
+
+```erb
+<%= render_navigation(:context => :pluginname) %>
+<% # Example: admin plugin %>
+<%= # render_navigation(:context => :admin) %>
+```
+
 In the config/navigation.rb file you define your navigation items as illustrated in the following example:
 
 ```ruby
