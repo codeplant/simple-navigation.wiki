@@ -27,3 +27,4 @@ This is a list of public websites that are using simple-navigation. Please edit 
 * "http://angelplace.com":http://angelplace.com
 * "http://www.weddingdonkey.com - Custom wedding websites":http://www.weddingdonkey.com
 * "http://flymon.net - Network Monitoring System":http://flymon.net
+* "http://ctf365.com":http://ctf365.com
