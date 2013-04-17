@@ -1,4 +1,4 @@
-To render the configured navigation the plugin uses renderers. You can use one of the built-in renderers or you can even provide your own renderer if you like. See [[Registering Renderers]] for more details.
+To render the configured navigation the plugin uses renderers. You can use one of the built-in renderers or you can even provide your own [[Custom Renderers]] if you like. See [[Registering Renderers]] for more details.
 
 The main method to render your navigation in the view is **render_navigation**. To tell the plugin which renderer to use you can
 
