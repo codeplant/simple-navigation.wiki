@@ -29,3 +29,4 @@ This is a list of public websites that are using simple-navigation. Please edit 
 * "http://flymon.net - Network Monitoring System":http://flymon.net
 * "http://ctf365.com":http://ctf365.com
 * "http://productionguru.ru":http://productionguru.ru/
+* "http://bikes.in.ua - Ukrainian bikes":http://bikes.in.ua
