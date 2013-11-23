@@ -79,3 +79,9 @@ Alternatively, add "simple-navigation-bootstrap":https://github.com/pdf/simple-n
 h2. Another custom renderer (from @jalberto)
 
 See this gist of an alternative custom renderer. "simple-navigation render for twiter bootstrap nav-list":https://gist.github.com/2402087.
+
+h2. simple_navigation_renderers Gem (from @ShPakvel)
+
+"simple_navigation_renderers":https://github.com/ShPakvel/simple_navigation_renderers Gem provides two renderers: for *Bootstrap 2* and for *Bootstrap 3*.
+With it you can easily create bootstrap's menu with *submenus*, *dividers* and *headers*.
+You also can *split* items with submenu and add *icons* to menu.
