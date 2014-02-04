@@ -20,11 +20,11 @@ render_navigation :level => 1..2 # will render the "home" and "people" link for 
 render_navigation(:renderer => :breadcrumbs, :join_with => ' / ') # will render a list of breadcrumbs
 ```
 
-Note the calls to <code>person.try(:name) and url_for(@person)</code>, which will render an item with the name and url of the currently-selected person.  Be careful, though, because this code will be called for other controllers besides the person controller so the code can't crash if ```@person``` is nil.
+Note the calls to ```person.try(:name) and url_for(@person)```, which will render an item with the name and url of the currently-selected person.  Be careful, though, because this code will be called for other controllers besides the person controller so the code can't crash if ```@person``` is nil.
 
 ## Ad-hoc menus
 
-Simple-navigation allows you to provide the navigation items dynamically in the @render_navigation@ call, i.e. in your view call. There are two ways to do this:
+Simple-navigation allows you to provide the navigation items dynamically in the ```render_navigation``` call, i.e. in your view call. There are two ways to do this:
 
 ### Passing a block to render_navigation (cleaner and preferred way) (as of version 3.9.0)
 
@@ -98,7 +98,7 @@ primary.item ...
 ...
 ```
 
-However, when providing the items dynamically, you have to set the options @:container_id@ and @container_class@ on the item's itself, i.e.
+However, when providing the items dynamically, you have to set the options ```:container_id``` and ```container_class``` on the item's itself, i.e.
 
 ```ruby
 @my_items = [
@@ -113,7 +113,7 @@ This would set the class and id of the container of the primary navigation items
 
 ### Showing all items
 
-When making a drop down menu, and you want to render all these items all the time, pass @:expand_all => true@ to the @render_navigation@ method.
+When making a drop down menu, and you want to render all these items all the time, pass ```:expand_all => true``` to the ```render_navigation``` method.
 
 ### Mixing static and dynamic content
 
