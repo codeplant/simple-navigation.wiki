@@ -20,7 +20,7 @@ render_navigation :level => 1..2 # will render the "home" and "people" link for 
 render_navigation(:renderer => :breadcrumbs, :join_with => ' / ') # will render a list of breadcrumbs
 ```
 
-Note the calls to <code>person.try(:name) and url_for(@person)</code>, which will render an item with the name and url of the currently-selected person.  Be careful, though, because this code will be called for other controllers besides the person controller so the code can't crash if @@person@ is nil.
+Note the calls to <code>person.try(:name) and url_for(@person)</code>, which will render an item with the name and url of the currently-selected person.  Be careful, though, because this code will be called for other controllers besides the person controller so the code can't crash if ```@person``` is nil.
 
 ## Ad-hoc menus
 
@@ -62,7 +62,7 @@ Note: This option might be deprecated in the future, so please pass a block to r
 render_navigation :items => @my_items
 ```
 
-@@my_items@ is an array of the navigation items to be displayed. An item can either be an **object** or a **hash**. An item has to respond to the following methods (or needs the following keys if it's a hash) - similar to the stuff you would provide for static items in the navigation config file:
+```@my_items``` is an array of the navigation items to be displayed. An item can either be an **object** or a **hash**. An item has to respond to the following methods (or needs the following keys if it's a hash) - similar to the stuff you would provide for static items in the navigation config file:
 
 * key - the item's key
 * name - the item's name (that gets rendered)
