@@ -34,16 +34,14 @@ Yes you can. Please refer to "http://github.com/andi/simple-navigation/wiki/Dyna
 
 h3. <a name="wiki-q4"></a> Can I add a 'class' or 'id' attribute to the generated ul-elements (when rendering the content as list)?
 
-You can set the class or id of the ul-element in the config file (for any level you like):
+You can set the class, id and other html attributes of the ul-element in the config file (for any level you like):
 
 ```ruby
 SimpleNavigation::Configuration.run do |navigation|
   navigation.items do |primary|
-    primary.dom_id = 'my_id'
-    primary.dom_class = 'my_class'
+    primary.dom_attributes = {id: 'my_id', class: 'my_class'}
     primary.item :my_primary_item, 'Home', home_path do |sub_nav|
-      sub_nav.dom_id = 'my_sub_nav_id'
-      sub_nav.dom_class = 'my_sub_nav_class'
+      sub_nav.dom_attributes = {id: 'my_sub_nav_id', class: 'my_sub_nav_class'}
       sub_nav.item ...
     end
   end
