@@ -1,6 +1,6 @@
 There might be several occasions where the content of the navigation is not static but should be dynamically loaded. In some cases you just want to add dynamic names and urls to menu items configured in the navigation.rb file (this is useful for breadcrumb trails), and in other cases you might want to render a completely ad-hoc menu structure (examples for this would be a CMS which has dynamic pages or a user who can specify it's own navigation etc).  Simple-navigation handles both cases.
 
-h2. Dynamic items
+## Dynamic items
 
 The navigation.rb file is evaluated for each call to render(), so you can use code in the items as long as you take care to make that code work in all cases.  For example, say we have a Rails application that manages people, who have names:
 
@@ -22,11 +22,11 @@ render_navigation(:renderer => :breadcrumbs, :join_with => ' / ') # will render 
 
 Note the calls to <code>person.try(:name) and url_for(@person)</code>, which will render an item with the name and url of the currently-selected person.  Be careful, though, because this code will be called for other controllers besides the person controller so the code can't crash if @@person@ is nil.
 
-h2. Ad-hoc menus
+## Ad-hoc menus
 
 Simple-navigation allows you to provide the navigation items dynamically in the @render_navigation@ call, i.e. in your view call. There are two ways to do this:
 
-h3. Passing a block to render_navigation (cleaner and preferred way) (as of version 3.9.0)
+### Passing a block to render_navigation (cleaner and preferred way) (as of version 3.9.0)
 
 ```ruby
 # in your view
@@ -54,7 +54,7 @@ end
 render_navigation &my_menu_items
 ```
 
-h3. Passing the items as an array of hashes
+### Passing the items as an array of hashes
 
 Note: This option might be deprecated in the future, so please pass a block to render_navigation if possible, as described above.
 
@@ -73,7 +73,7 @@ and optionally
 * options -  all the options for the item
 * items - the item's subnavigation items (again, an array of either objects or hashes)
 
-h4. Example using an array of hashes
+#### Example using an array of hashes
 
 ```ruby
 @my_items = [
@@ -86,7 +86,7 @@ h4. Example using an array of hashes
 
 How you generate that hash is completely up to you. The most common way will be that you have models that you can extract that information from. As stated above, if you have objects/models that already respond to those methods, you don't have to convert them into a hash.
 
-h4. Setting the container's dom_class and dom_id
+#### Setting the container's dom_class and dom_id
 
 When providing the items statically in the config file, you can set the dom_id and dom_class of the item's container like this:
 
@@ -111,10 +111,10 @@ However, when providing the items dynamically, you have to set the options @:con
 
 This would set the class and id of the container of the primary navigation items.
 
-h3. Showing all items
+### Showing all items
 
 When making a drop down menu, and you want to render all these items all the time, pass @:expand_all => true@ to the @render_navigation@ method.
 
-h3. Mixing static and dynamic content
+### Mixing static and dynamic content
 
 If you would like to mix static and dynamic menu content, you have to provide ALL the items dynamically and mix the static content into the items yourself.
