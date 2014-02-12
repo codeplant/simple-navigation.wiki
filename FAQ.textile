@@ -39,9 +39,11 @@ You can set the class, id and other html attributes of the ul-element in the con
 ```ruby
 SimpleNavigation::Configuration.run do |navigation|
   navigation.items do |primary|
-    primary.dom_attributes = {id: 'my_id', class: 'my_class'}
+    primary.dom_class = 'class_name'
+    primary.dom_id = 'id_name'
     primary.item :my_primary_item, 'Home', home_path do |sub_nav|
-      sub_nav.dom_attributes = {id: 'my_sub_nav_id', class: 'my_sub_nav_class'}
+      sub_nav.dom_class = 'class_name'
+      sub_nav.dom_id = 'id_name'
       sub_nav.item ...
     end
   end
