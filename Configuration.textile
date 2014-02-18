@@ -94,6 +94,18 @@ If you need a navigation item that performs a destroy action (restfully spoken),
 
 ```ruby
 primary.item :logout, 'logout', session_path, :method => :delete, :if => Proc.new { logged_in? }
+
+# link with confirmation and custom class.
+primary.item :project_delete, 'Delete', project_path(@project), {
+  highlights_on: Proc.new { false },
+  link: {
+    data: {
+      method: 'delete',
+      confirm: "Are you sure you wish to delete '#{@project.name}'?"
+    },
+    class: 'btn btn-danger'
+  }
+}
 ```
 
 For further information on the config/navigation.rb file (more options etc...) check the comments in the generated file itself.
