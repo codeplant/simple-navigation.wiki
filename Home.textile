@@ -4,7 +4,7 @@ simple-navigation is a ruby gem for creating navigations (with multiple levels) 
 
 To see the gem/plugin in action please visit the "online demo":http://simple-navigation-demo.andischacke.com.
 
-*Update:* Version 3.0.0 has been released. Check out [[What's new in version 3.0.0]] for details.
+*Update:* Version 3.12.0 has been released. This release introduces the option *consider_item_names_as_safe*. All item names will be considered unsafe by default as of version 3.13. So if you have html in your item names, please add this option and set it to true.
 
 h2. Table of contents
 
@@ -21,9 +21,9 @@ h2. Table of contents
 * [[Who is using]] - A list of sites that are using simple-navigation
 * [[Upcoming Features]]
 
-h2. Ruby 1.9 Compliance
+h2. Ruby 2.0 Compliance
 
-The simple-navigation gem is ruby 1.9 compliant.
+The simple-navigation gem is ruby 2.0 compliant.
 
 h2. Credits
 
