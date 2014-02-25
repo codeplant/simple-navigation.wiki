@@ -1,6 +1,6 @@
 simple-navigation is a ruby gem for creating navigations (with multiple levels) for your Rails2, Rails3, Rails4, Sinatra or Padrino applications. You can render your navigation as html list, link list or breadcrumbs. 
 
-To see the gem/plugin in action please visit the "online demo":http://simple-navigation-demo.andischacke.com.
+To see the gem/plugin in action please visit the "online demo":http://simple-navigation-demo.codeplant.ch.
 
 *Update:* Version 3.12.0 has been released. This release introduces the option *consider_item_names_as_safe*. All item names will be considered unsafe by default as of version 3.13. So if you have html in your item names, please add this option and set it to true.
 
