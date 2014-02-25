@@ -25,7 +25,7 @@ The simple-navigation gem is ruby 2.0 compliant.
 
 h2. Credits
 
-I would like to thank the whole community for the feedback and inspiration. Special thanks goes to "Markus Schirp":http://github.com/mbj/, "Jack Dempsey":http://jackdempsey.me/, "Richard Hulse":http://richardhulse.blogspot.com/, "Gernot Kogler":http://www.kogler-informatik.ch/ and "Florian Hanke":http://github.com/floere/ for providing patches, enhancements, ideas and support.
+We would like to thank the whole community for the feedback and inspiration. Special thanks goes to "Markus Schirp":http://github.com/mbj/, "Jack Dempsey":http://jackdempsey.me/, "Richard Hulse":http://richardhulse.blogspot.com/, "Gernot Kogler":http://www.kogler-informatik.ch/ and "Florian Hanke":http://github.com/floere/ for providing patches, enhancements, ideas and support.
 
 Please also check out the complete list of "contributors":http://github.com/andi/simple-navigation/contributors. 
 
