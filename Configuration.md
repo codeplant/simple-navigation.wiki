@@ -47,7 +47,7 @@ __Note:__ as of v3.6.0 _url_ is optional, items which do not have a URL are not 
 
 In addition to these HTML attributes, you can set the following special options:
 
-* `:if` - Specifies a proc to call to determine if the item should be rendered (e.g. `if: Proc.new { current_user.admin? }`). The proc should evaluate to a true or false value and is evaluated in the context of the view. See 'Conditional Navigation Items' below for examples
+* `:if` - Specifies a proc to call to determine if the item should be rendered (e.g. `if: Proc.new { current_user.admin? }`). The proc should evaluate to a true or false value and is evaluated in the context of the view. See [Conditional Navigation Items](#conditional-navigation-items) below for examples
 * `:unless` - You get the point...
 * `:method` - Specifies the HTTP-method for the generated link - default is `:get`
 * `:highlights_on` - if auto-highlighting is turned off and/or you want to explicitly specify when the item should be highlighted, you can set a regexp which is matched against the current URI or supply your own conditions as a proc. See 'Highlighting the active Navigation Item' below for details.
