@@ -16,7 +16,7 @@ __Update:__ v3.12.0 has been released. This release introduces the option __cons
 * [[Demonstration]] - a live demonstration of simple-navigation
 * [[FAQ]] - frequently asked questions
 * [[Help]] - how to get help
-* [[Who is using]] - A list of sites that are using simple-navigation
+* [[Who is using it?]] - A list of sites that are using simple-navigation
 * [[Upcoming Features]]
 
 ## Ruby Compliance
