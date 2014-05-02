@@ -1,4 +1,4 @@
-See "#72":https://github.com/andi/simple-navigation/issues/72 for more discussion on this topic.
+See [#72](https://github.com/andi/simple-navigation/issues/72) for more discussion on this topic.
 
 ## Breadcrumbs custom renderer (from @JeanMertz)
 
