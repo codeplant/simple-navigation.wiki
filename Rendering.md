@@ -9,11 +9,11 @@ If you don't specify a renderer explicitly the plugin uses the list renderer by 
 
 Read on to render the navigation as 
 
-* __HTML list:__ [[Renderer::List]] (default)
-* __Breadcrumbs:__ [[Renderer::Breadcrumbs]]
-* __Links list:__ [[Renderer::Links]]
-* __Text:__ [[Renderer::Text]]
-* __JSON:__ [[Renderer::Json]]
+* HTML list: [[Renderer::List]] (default)
+* Breadcrumbs: [[Renderer::Breadcrumbs]]
+* Links list: [[Renderer::Links]]
+* Text: [[Renderer::Text]]
+* JSON: [[Renderer::Json]]
 
 In addition to render the navigation, you also have the option to just render the name of the currently active item.
 
