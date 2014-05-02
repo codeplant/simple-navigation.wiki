@@ -11,12 +11,12 @@ SimpleNavigation.register_renderer my_renderer: MyCustomRenderer
 
 Then you can use the renderer in the render_navigation call:
 
-```
+``` haml
 #navigation= render_navigation renderer: :my_renderer
 ```
 
 Or you can also use it without registering, just specify your class:
 
-```
+``` haml
 #navigation= render_navigation renderer: MyCustomRenderer
 ```
