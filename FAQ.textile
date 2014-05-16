@@ -18,6 +18,8 @@ h3. <a name="wiki-q1"></a> The method 'render_navigation' is undefined when rend
 
 If you get an error like @undefined local variable or method `render_navigation' for #<ActionView::Base:0x506d080>@ when rendering the view, please make sure that you have added the simple-navigation gem as a dependency.  Under Rails 2.3.x, place a @config.gem@ statement in your @environment.rb@ file.  Under Rails 3.x, add an entry to your @Gemfile@. You will also need to restart your rails server after installing the gem.
 
+*Absolutely make sure that you've included the `simple-navigation` gem in your project and not `simple_navigation` which exists but is not this gem.*
+
 <hr/>
 
 h3. <a name="wiki-q2"></a> Only a part of my configured navigation gets rendered, the rest is just missing. What could be the problem?
