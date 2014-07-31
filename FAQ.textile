@@ -150,13 +150,27 @@ If you do not specify a context, the plugin loads and evaluates the default conf
 
 h3. <a name="wiki-q11"></a> Can I conditionally render links to model edits only when a record is shown?
 
-Yes. Wrap your items in conditional logic where you check if the model is nil and if the model.id is nil (new record), e.g.
+Yes. Simply use your model to check for persistence like this:
 
 ```ruby
-if !@model.nil? and !@model.new_record?
-  p.item :edit_model, "Edit #{@model}", edit_person_path( @model )
+# app/controllers/articles_controller.rb
+class ArticlesController < ApplicationController
+  def show
+    @article = Article.find(params[:id])
+  end
+
+  def new
+    @article = Article.new
+  end
+end
+
+# config/navigation.rb
+if @article && @article.persisted?
+  primary.item :edit_article, "Edit #{@article}", edit_article_path(@article)
 end
 ```
+
+With the code above, the link will only be displayed for the `show` action since the article is persisted.
 
 <hr/>
 
