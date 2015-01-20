@@ -230,3 +230,7 @@ primary.item :new_book, 'Create new book', new_book_path, highlights_on: create_
 If you supply the symbol `:subpath` for the `:highlights_on` option, all subpaths under the path specified for the item will cause the item to be highlighted.
 
 For example: use this option if you want the "users" menu item highlighted when using routes like `users/1`, `users/new` etc.
+
+#### Use subpath globally (as of v4.0.0)
+
+Instead of supplying `highlights_on: :subpath` to every item of your navigation, you can simply set `highlight_on_subpath = true` option in the navigation's configuration.
