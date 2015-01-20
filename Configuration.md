@@ -141,7 +141,7 @@ This situation might occur for
 * URLs with dynamic params, e.g. if you are displaying a paged list with the current offset as param and the highlighted navigation item should be the same for the whole paging process
 * incomplete navigations, e.g. you have defined a top level navigation (e.g. Account) that actually has sub pages (e.g. User Data, Settings) but you don't have a sub navigation that stands for these sub pages. In that case you probably want the top level navigation to be highlighted for all the sub pages, thus auto highlighting cannot help here.
 
-The solution for those kinds of problems is to explicitly highlight an item using the @:highlights_on@ option for an item in the config-file (see below).
+The solution for those kinds of problems is to explicitly highlight an item using the `:highlights_on` option for an item in the config-file (see below).
 
 #### An item should not be auto highlighted but nonetheless is
 
