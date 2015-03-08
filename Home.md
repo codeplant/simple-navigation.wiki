@@ -1,4 +1,4 @@
-simple-navigation is a ruby gem for creating navigations (with multiple levels) for your Rails2, Rails3, Rails4, Sinatra or Padrino applications. You can render your navigation as HTML list, link list or breadcrumbs. 
+simple-navigation is a ruby gem for creating navigations (with multiple levels) for your Rails3, Rails4, Sinatra or Padrino applications. You can render your navigation as HTML list, link list or breadcrumbs. 
 
 To see the gem/plugin in action please visit the [online demo](http://simple-navigation-demo.codeplant.ch).
 
@@ -19,13 +19,19 @@ __Update:__ v3.12.0 has been released. This release introduces the option __cons
 * [[Who is using it?]] - A list of sites that are using simple-navigation
 * [[Upcoming Features]]
 
-## Ruby Compliance
+## Ruby/Rails Compliance
 
 The simple-navigation gem is tested against the following versions of Ruby:
 
-* 1.9.3
 * 2.0.0
-* 2.1.1
+* 2.1.5
+* 2.2.1
+
+and the following versions of Rails:
+
+* last stable 3.2
+* last stable 4.1
+* last stable 4.2
 
 ## Credits
 
