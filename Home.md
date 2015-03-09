@@ -12,7 +12,7 @@ __Update:__ v3.12.0 has been released. This release introduces the option __cons
 * [[Rendering]] - how to render your navigation in the views
 * [[Styling]] - how to style your navigation
 * [[Twitter Bootstrap Integration]] - how to use simple-navigation with Bootstrap
-* [[Dynamic Navigation Items]] - how the provide the navigation items dynamically
+* [[Dynamic Navigation Items]] - how to provide the navigation items dynamically
 * [[Demonstration]] - a live demonstration of simple-navigation
 * [[FAQ]] - frequently asked questions
 * [[Help]] - how to get help
