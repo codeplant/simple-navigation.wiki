@@ -1,18 +1,18 @@
 * "The method 'render_navigation' is undefined when rendering the view. How can I fix this?":FAQ#user-content-wiki-q1
-* "Only a part of my configured navigation gets rendered, the rest is just missing. What could be the problem?":#q2
-* "Can I provide the navigation items dynamically (e.g. from database) instead of using a config file?":#q3
-* "Can I add a 'class' or 'id' attribute to the generated ul-elements?":#q4
-* "Can I add a 'class' or 'id' attribute to the generated li-elements?":#q5
-* "Can I add a custom attribute to the generated li-elements?":#q6
-* "Can I add a 'class' or 'id' attribute to the generated a-elements (the links itself)?":#q7
-* "Is it possible to place the navigation-config file in a location other than config/ ?":#q8
-* "Two items are selected at the same time. What am I doing wrong?":#q9
-* "Can I have more than one navigation-config file for a single rails app?":#q10
-* "Can I conditionally render links to model edits only when a record is shown?":#q11
-* "The :if parameter doesn't stop my url_helpers from firing which raises an exception. How can I fix this?":#q12
-* "I used the controller methods 'navigation' and 'current_navigation' to explicitly set the current navigation. What happened to them in version 3.x?":#q13
-* "Can I just render the name of the currently active navigation item?":#q14
-* "I would like to use Twitter Bootstrap - how should I approach this?":#q15
+* "Only a part of my configured navigation gets rendered, the rest is just missing. What could be the problem?":FAQ#user-content-wiki-q2
+* "Can I provide the navigation items dynamically (e.g. from database) instead of using a config file?":FAQ#user-content-wiki-q3
+* "Can I add a 'class' or 'id' attribute to the generated ul-elements?":FAQ#user-content-wiki-q4
+* "Can I add a 'class' or 'id' attribute to the generated li-elements?":FAQ#user-content-wiki-q5
+* "Can I add a custom attribute to the generated li-elements?":FAQ#user-content-wiki-q6
+* "Can I add a 'class' or 'id' attribute to the generated a-elements (the links itself)?":FAQ#user-content-wiki-q7
+* "Is it possible to place the navigation-config file in a location other than config/ ?":FAQ#user-content-wiki-q8
+* "Two items are selected at the same time. What am I doing wrong?":FAQ#user-content-wiki-q9
+* "Can I have more than one navigation-config file for a single rails app?":FAQ#user-content-wiki-q10
+* "Can I conditionally render links to model edits only when a record is shown?":FAQ#user-content-wiki-q11
+* "The :if parameter doesn't stop my url_helpers from firing which raises an exception. How can I fix this?":FAQ#user-content-wiki-q12
+* "I used the controller methods 'navigation' and 'current_navigation' to explicitly set the current navigation. What happened to them in version 3.x?":FAQ#user-content-wiki-q13
+* "Can I just render the name of the currently active navigation item?":FAQ#user-content-wiki-q14
+* "I would like to use Twitter Bootstrap - how should I approach this?":FAQ#user-content-wiki-q15
 
 h3. <a name="wiki-q1"></a> The method 'render_navigation' is undefined when rendering the view. How can I fix this?
 
