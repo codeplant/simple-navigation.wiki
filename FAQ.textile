@@ -56,12 +56,12 @@ end
 
 h3. <a name="wiki-q5"></a> Can I add a 'class' or 'id' attribute to the generated li-elements (when rendering the content as list)?
 
-Yes. Just add an @:id@ or @:class@ option to the item definition:
+Yes. Just add an @:html@ option to the item definition:
 
 ```ruby
 SimpleNavigation::Configuration.run do |navigation|
   navigation.items do |primary|
-    primary.item :my_primary_item, 'Home', home_path, :class => 'my_class', :id => 'my_id'
+    primary.item :my_primary_item, 'Home', home_path, :html => {:class => 'my_class', :id => 'my_id'}
   end
 end
 ```
@@ -70,12 +70,12 @@ end
 
 h3. <a name="wiki-q6"></a> Can I add a custom attribute to the generated li-elements (when rendering the content as list)?
 
-Yes. Like specifying an id or class for you li-elements, just add your custom attribute as an option to the item definition. It will be added to the li-element as a custom attribute:
+Yes. Like specifying an id or class for you li-elements, just add your custom attribute as an html option to the item definition. It will be added to the li-element as a custom attribute:
 
 ```ruby
 SimpleNavigation::Configuration.run do |navigation|
   navigation.items do |primary|
-    primary.item :my_primary_item, 'Home', home_path, :my_attribute => 'value'
+    primary.item :my_primary_item, 'Home', home_path, :html => {:my_attribute => 'value'}
   end
 end
 ```
@@ -84,12 +84,12 @@ end
 
 h3. <a name="wiki-q7"></a> Can I add a 'class' or 'id' attribute to the generated a-elements (the links itself)?
 
-Yes, this is possible as of version 3.0.0. In the options of an item, you can add a @:link key@ with the options for the link, e.g.
+Yes, this is possible as of version 3.0.0. In the options of an item, you can add a @:link_html key@ with the options for the link, e.g.
 
 ```ruby
 SimpleNavigation::Configuration.run do |navigation|
   navigation.items do |primary|
-    primary.item :my_primary_item, 'Home', home_path, :class => 'li_class', :link => {:class => 'link_class', :title => 'my_title'}
+    primary.item :my_primary_item, 'Home', home_path, :html => {:class => 'li_class'}, :link_html => {:class => 'link_class', :title => 'my_title'}
   end
 end
 ```
