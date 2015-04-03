@@ -15,7 +15,7 @@ Additionally each `li` element gets an id which by default matches the key for t
 * Completely turn off automatic id generation by setting `navigation.autogenerate_item_ids = false` in your navigation config-file.
 * Explicitly set the id of a `li` item by specifying the `:id` option:
 ``` ruby
-primary.item :books, 'Books', books_path, id: 'my_special_id'
+primary.item :books, 'Books', books_path, html: {id: 'my_special_id'}
 ```
 * Define the logic that automatically generates the id for the `li` elements. You can do this by providing a proc in the config-file. The proc will be called with the key of the current item. For example, to give all the ids a special prefix, you would define a proc like this:
 ``` ruby
@@ -26,4 +26,4 @@ It is usually a good idea to render a navigation as unordered list since you can
 
 ## Styling Examples
 
-If you would like to see some examples (with downloadable CSS and SASS files) go to the [online demo page](http://simple-navigation-demo.andischacke.com).
+If you would like to see some examples (with downloadable CSS and SASS files) go to the [online demo page](http://simple-navigation-demo.codeplant.ch).
