@@ -105,12 +105,10 @@ primary.item :logout, 'logout', session_path, method: :delete, if: proc { logged
 # link with confirmation and custom class.
 primary.item :project_delete, 'Delete', project_path(@project), {
   highlights_on: proc { false },
-  link: {
-    data: {
-      method: 'delete',
-      confirm: "Are you sure you wish to delete '#{@project.name}'?"
-    },
-    class: 'btn btn-danger'
+  link_html: {
+    :'data-confirm' => "Are you sure you wish to delete '#{@project.name}'?",
+    :'data-method' => 'delete',
+    :class => 'btn btn-danger'
   }
 }
 ```
