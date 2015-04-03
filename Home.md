@@ -2,7 +2,14 @@ simple-navigation is a ruby gem for creating navigations (with multiple levels) 
 
 To see the gem/plugin in action please visit the [online demo](http://simple-navigation-demo.codeplant.ch).
 
-__Update:__ v3.12.0 has been released. This release introduces the option __consider_item_names_as_safe__. All item names will be considered unsafe by default as of v3.13.0. So if you have HTML in your item names, please add this option and set it to true.
+#### Upgrade hint for v4.0.0
+This release mainly consists of internal refactorings. However, there is a change in how to set HTML attributes of generated list items and links. To set HTML attributes, use the following options in your navigation.rb file:
+
+``` ruby
+primary.item :books, 'Books', books_path, html: {class: 'my-li-class'}, link_html: {class: 'my-link-class'}
+```
+
+Please change your config files accordingly.
 
 ## Table of contents
 
