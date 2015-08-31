@@ -32,4 +32,4 @@ This is a list of public websites that are using simple-navigation. Please edit 
 * http://bikes.in.ua - Ukrainian bikes
 * http://kdbio.inesc-id.pt/bgfit - Dynamic modelling of biological data
 * https://www.tortuba.com/ - Help scuba divers identify fishes, log their dives and become Ocean heroes
-* http://www.shoppl.de
+* http://www.shoppl.de - German based Fashion Start Up to find local fashion online
