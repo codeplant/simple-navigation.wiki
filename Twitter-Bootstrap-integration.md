@@ -87,3 +87,9 @@ See this gist of an alternative custom renderer. [simple-navigation render for t
 [simple_navigation_renderers](https://github.com/ShPakvel/simple_navigation_renderers) Gem provides two renderers: for _Bootstrap 2_ and for _Bootstrap 3_.
 
 With it you can easily create bootstrap's menu with _submenus_, _dividers_ and _headers_. You also can _split_ items with submenu and add _icons_ to menu.
+
+## simple_navigation_bootstrap Gem (by @n-rodriguez, forked from @ShPakvel)
+
+[simple_navigation_bootstrap](https://github.com/jbox-web/simple_navigation_bootstrap) Gem provides two renderers: for _Bootstrap 2_ and for _Bootstrap 3_.
+
+With it you can easily create bootstrap's menu with _submenus_, _dividers_ and _headers_. You also can _split_ items with submenu and add _icons_ to menu.
