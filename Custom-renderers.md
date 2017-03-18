@@ -1,5 +1,6 @@
 As an example custom renderer use the embedded List renderer below. Don't forget [[Registering Renderers]].
 
+```ruby
     module SimpleNavigation
       module Renderer
 
@@ -29,3 +30,4 @@ As an example custom renderer use the embedded List renderer below. Don't forget
         end
       end
     end
+```
