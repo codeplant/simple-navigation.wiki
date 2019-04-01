@@ -30,15 +30,14 @@ Please change your config files accordingly.
 
 The simple-navigation gem is tested against the following versions of Ruby:
 
-* 2.0.0
-* 2.1.5
-* 2.2.1
+* 2.3.3
 
 and the following versions of Rails:
 
 * last stable 3.2
 * last stable 4.1
 * last stable 4.2
+* last stable 5.2
 
 ## Credits
 
