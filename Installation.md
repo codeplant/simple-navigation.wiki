@@ -1,6 +1,6 @@
 simple-navigation is distributed as a rubygem and can be included in your project as described here.
 
-## Rails 3 and 4
+## Rails 3 onwards
 
 To include the gem in your Rails 3 app, just add it to the _Gemfile_:
 
